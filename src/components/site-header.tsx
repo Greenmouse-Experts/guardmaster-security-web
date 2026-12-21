@@ -63,11 +63,11 @@ export function SiteHeader() {
   return (
     <header className="sticky top-0 z-40 bg-white/95 backdrop-blur">
       {/* Row 1: logo, search, account CTAs */}
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 pt-3">
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 xl:py-4">
         <Link
           to="/"
           aria-label={`${site.name} — home`}
-          className="flex shrink-0 items-center gap-3 "
+          className="flex shrink-0 items-center gap-3"
         >
           <img
             src="/images/logos/logo-mark.png"
@@ -80,8 +80,27 @@ export function SiteHeader() {
           </span>
         </Link>
 
+        {/* Primary navigation inline with logo (xl+) */}
+        <nav
+          className="hidden items-center gap-8 xl:flex"
+          aria-label="Primary"
+        >
+          {publicNav.map((i) => (
+            <Link
+              key={i.to}
+              to={i.to}
+              className="text-sm whitespace-nowrap hover:underline hover:underline-offset-4"
+              activeProps={{
+                className: "font-semibold underline underline-offset-4",
+              }}
+            >
+              {i.label}
+            </Link>
+          ))}
+        </nav>
+
         <div className="hidden items-center gap-3 lg:flex">
-          <SearchForm id="site-search" className="w-56 xl:w-64" />
+          <SearchForm id="site-search" className="w-56 xl:hidden 2xl:block 2xl:w-48" />
           <Link to="/register/guard" className={outlinePill}>
             Register As A Guard
           </Link>
@@ -103,9 +122,9 @@ export function SiteHeader() {
         </button>
       </div>
 
-      {/* Row 2: primary navigation */}
+      {/* Row 2: primary navigation (below xl) */}
       <nav
-        className="mx-auto hidden max-w-7xl items-center justify-end gap-8 px-4 pt-2 pb-3 lg:flex xl:gap-10"
+        className="mx-auto hidden max-w-7xl items-center justify-end gap-8 px-4 pt-2 pb-3 lg:flex xl:hidden"
         aria-label="Primary"
       >
         {publicNav.map((i) => (
