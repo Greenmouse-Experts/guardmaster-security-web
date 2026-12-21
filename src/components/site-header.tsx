@@ -98,7 +98,7 @@ export function SiteHeader() {
 
           {/* Row 2: primary navigation */}
           <nav
-            className="flex items-center justify-end gap-6 xl:gap-8"
+            className="flex items-center justify-end mt-4 gap-6 xl:gap-8"
             aria-label="Primary"
           >
             {publicNav.map((i) => (
