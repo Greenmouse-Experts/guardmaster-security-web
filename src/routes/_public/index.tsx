@@ -359,7 +359,7 @@ function SlideLayout({
   image: string;
   imageClassName: string;
   eyebrow: string;
-  heading: React.ReactNode;
+  heading?: React.ReactNode;
   bullets: string[];
   primary: { to: string; label: string };
   note?: string;
@@ -458,11 +458,7 @@ function Home() {
                 image="/images/home/slide_1.png"
                 imageClassName="object-[72%_top] md:object-right-top"
                 eyebrow={site.licence}
-                heading={
-                  <h1 className="mt-2 text-4xl font-bold leading-tight text-white drop-shadow-sm md:text-5xl">
-                    {site.tagline}
-                  </h1>
-                }
+                heading={<h1 className="sr-only">{site.tagline}</h1>}
                 bullets={serviceNames}
                 primary={{
                   to: "/book-guard",
@@ -477,12 +473,7 @@ function Home() {
               <SlideLayout
                 image="/images/home/slide_2.png"
                 imageClassName="object-[72%_top] md:object-[70%_20%]"
-                eyebrow="Security Services"
-                heading={
-                  <h2 className="mt-2 text-4xl font-bold leading-tight text-white drop-shadow-sm md:text-5xl">
-                    Security Coverage Planned Around Your Needs
-                  </h2>
-                }
+                eyebrow="Security Services" 
                 bullets={slideTwoHighlights}
                 primary={{
                   to: "/services",
@@ -497,12 +488,7 @@ function Home() {
               <SlideLayout
                 image="/images/home/slide_3.png"
                 imageClassName="object-[70%_top] md:object-[72%_15%]"
-                eyebrow="Quick. Reliable. Professional."
-                heading={
-                  <h2 className="mt-2 text-4xl font-bold leading-tight text-white drop-shadow-sm md:text-5xl">
-                    Find &amp; Book Trusted Security Personnel
-                  </h2>
-                }
+                eyebrow="Quick. Reliable. Professional." 
                 bullets={slideThreeFeatures}
                 primary={{
                   to: "/book-guard",
@@ -531,8 +517,8 @@ function Home() {
                     onClick={() => api?.scrollTo(idx)}
                     className={`h-2.5 cursor-pointer rounded-full transition-all ${
                       selectedIndex === idx
-                        ? "w-8 bg-black"
-                        : "w-2.5 bg-black/30 hover:bg-black/55"
+                        ? "w-8 bg-white"
+                        : "w-2.5 bg-white/50 hover:bg-white/80"
                     }`}
                   />
                 ))}
@@ -540,11 +526,11 @@ function Home() {
               <div className="pointer-events-auto flex items-center gap-2">
                 <CarouselPrevious
                   size="icon"
-                  className="static translate-y-0 border-neutral-300 bg-white/90 text-neutral-900 backdrop-blur-xs hover:bg-white"
+                  className="static translate-y-0 border-white bg-white text-neutral-900 hover:bg-white/90"
                 />
                 <CarouselNext
                   size="icon"
-                  className="static translate-y-0 border-neutral-300 bg-white/90 text-neutral-900 backdrop-blur-xs hover:bg-white"
+                  className="static translate-y-0 border-white bg-white text-neutral-900 hover:bg-white/90"
                 />
               </div>
             </div>
