@@ -490,13 +490,12 @@ function Home() {
               <SlideLayout
                 image="/images/home/slide_3.png"
                 imageClassName="object-[70%_top] md:object-[72%_15%]"
-                heading="Find &amp; Book Trusted Security Personnel"
+                heading="Find & Book Trusted Security Personnel"
                 bullets={slideThreeFeatures}
                 primary={{
                   to: "/book-guard",
                   label: "Request a Security Guard Service",
                 }}
-                note="Your Safety, Our Priority"
               />
             </CarouselItem>
           </CarouselContent>
