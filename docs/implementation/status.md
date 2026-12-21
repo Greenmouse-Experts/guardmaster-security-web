@@ -8,7 +8,7 @@
 | Feature | Status | Doc | Flow | Notes |
 | :--- | :--- | :--- | :--- | :--- |
 | Auth foundation | Done | [doc](../features/auth-foundation.md) | [flow](../flows/role-sign-in.md) | Dev role switcher only |
-| Public website pages | Done | [doc](../features/public-pages.md) | [flow](../flows/visitor-journey.md) | Shell and seed content |
+| Public website pages | Done | [doc](../features/public-pages.md) | [flow](../flows/visitor-journey.md) | About Us, leadership bio/images & Ontario service locations live; FAQ/policy/blog/contact copy pending |
 | Role dashboards | Done | [doc](../features/dashboards.md) | [flow](../flows/role-sign-in.md) | Placeholder pages |
 | Route scaffold (82 spec routes) | Done (scaffold) | [doc](../features/route-scaffold.md) | [flows](../flows/request-to-booking.md) | All spec routes render; no API data yet |
 | shadcn/ui setup | Pending | — | — | Blocked: ui.shadcn.com unreachable |

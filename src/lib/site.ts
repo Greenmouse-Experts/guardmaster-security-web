@@ -1,9 +1,53 @@
 export const site = {
   name: 'Guardmaster Securityhaus',
   phone: '+1 437 545 1684',
+  email: 'hello@guardmastersecurity.ca',
   licence: 'Ontario Licenced Security Agency # 30000044',
   tagline: 'Book Ontario Licenced Security Guards, Direct',
 }
+
+export interface ServiceArea {
+  area: string
+  locations: string
+}
+
+export const serviceAreas: ServiceArea[] = [
+  {
+    area: '1. Windsor and Immediate Area',
+    locations:
+      'Windsor, LaSalle, Tecumseh, Lakeshore, and Amherstburg. This is our primary service area.',
+  },
+  {
+    area: '2. Additional Essex County Locations',
+    locations:
+      'Essex, Kingsville, and Leamington, including nearby communities such as Harrow, Cottam, and Ruthven.',
+  },
+  {
+    area: '3. Chatham and Area',
+    locations:
+      'Chatham, Wallaceburg, Blenheim, Tilbury, Dresden, Ridgetown, and surrounding communities.',
+  },
+  {
+    area: '4. London and Area',
+    locations:
+      'London is our main service location in this area. Requests in St. Thomas, Strathroy, and nearby communities are reviewed based on the schedule and staffing required.',
+  },
+  {
+    area: '5. Sarnia, Woodstock, and Waterloo Region',
+    locations:
+      'Sarnia area: Sarnia, Point Edward, and Corunna. Woodstock area: Woodstock, Ingersoll, and Tillsonburg. Waterloo Region: Kitchener, Waterloo, and Cambridge.',
+  },
+  {
+    area: '6. Hamilton and Area',
+    locations:
+      'Hamilton, Ancaster, Dundas, Stoney Creek, Waterdown, and Binbrook. Coverage is arranged according to the assignment and local guard availability.',
+  },
+  {
+    area: '7. Toronto and the Greater Toronto Area',
+    locations:
+      'Toronto, including Etobicoke, North York, and Scarborough, as well as Mississauga, Brampton, Vaughan, Markham, Richmond Hill, and Pickering. Coverage is reviewed by location, schedule, and staffing requirements.',
+  },
+]
 
 export interface Service {
   slug: string

@@ -10,13 +10,15 @@
 ## Steps
 ### Step 1: Land on home *(Live)*
 - **Route:** `/` · **Feature:** [Public pages](../features/public-pages.md) · **Known bugs:** None
-### Step 2: Browse services and open detail *(Live)*
-- **Route:** `/services`, `/services/:slug` (unknown slug: 404)
-### Step 3: Register as client or guard *(Scaffold Live, submit Planned)*
+### Step 2: Review About Us & leadership *(Live)*
+- **Route:** `/about` — company overview, office signage, mission, six advantages, and COO bio/portrait · **Feature:** [Public pages](../features/public-pages.md) · **Known bugs:** None
+### Step 3: Browse services, service areas & open detail *(Live)*
+- **Route:** `/services`, `/services#locations`, `/services/:slug` (unknown slug: 404) · **Feature:** [Public pages](../features/public-pages.md) · **Known bugs:** None
+### Step 4: Register as client or guard *(Scaffold Live, submit Planned)*
 - **Route:** `/register/client`, `/register/guard` (field lists per spec §5; submission not connected)
-### Step 4: Book a guard / submit request *(Scaffold Live)*
+### Step 5: Book a guard / submit request *(Scaffold Live)*
 - **Route:** `/book-guard` explains request → quote → final assignment; submission continues in [Request to booking](request-to-booking.md)
-### Step 5: FAQs, contact and legal pages *(Scaffold Live)*
+### Step 6: FAQs, contact and legal pages *(Scaffold Live)*
 - **Route:** `/faqs`, `/contact`, `/privacy`, `/terms`, `/booking-terms`, `/cancellation-refund` (copy pending approval)
 
 ## Exit & Terminal States
