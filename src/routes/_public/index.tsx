@@ -373,13 +373,12 @@ function SlideLayout({
         aria-hidden="true"
         className={`pointer-events-none absolute inset-0 h-full w-full object-cover ${imageClassName}`}
       />
-      {/* Light angled panel behind the text */}
       <div
-        className="absolute inset-y-0 left-0 w-full bg-[#faf6ef]/95 md:w-[46%] md:bg-[#faf6ef] md:[clip-path:polygon(0_0,100%_0,88%_100%,0_100%)] lg:w-[44%]"
+        className="absolute inset-0 bg-black/25 bg-gradient-to-r from-black/75 via-black/45 to-black/10"
         aria-hidden="true"
       />
       <div className="relative z-10 mx-auto w-full max-w-7xl px-4 py-16 pb-24 md:py-20 md:pb-24">
-        <div className="max-w-md text-neutral-900 md:max-w-[34%]">
+        <div className="max-w-md text-white md:max-w-[34%]">
           <Heading className="text-3xl font-bold leading-tight md:text-4xl">
             {heading}
           </Heading>
@@ -390,7 +389,7 @@ function SlideLayout({
             {bullets.map((item) => (
               <li key={item} className="flex items-center gap-2">
                 <span
-                  className="h-3 w-3 shrink-0 rounded-full border border-neutral-900"
+                  className="h-3 w-3 shrink-0 rounded-full border border-white"
                   aria-hidden="true"
                 />
                 <span>{item}</span>
@@ -399,11 +398,11 @@ function SlideLayout({
           </ul>
           <Link
             to={primary.to as never}
-            className="mt-8 inline-block rounded-full bg-black px-8 py-3 font-semibold text-white transition hover:bg-neutral-800"
+            className="mt-8 inline-block rounded-full bg-white px-8 py-3 font-semibold text-black transition hover:bg-neutral-200"
           >
             {primary.label}
           </Link>
-          {note && <p className="mt-5 text-sm text-neutral-800">{note}</p>}
+          {note && <p className="mt-5 text-sm text-white/85">{note}</p>}
         </div>
       </div>
     </div>
