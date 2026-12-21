@@ -374,17 +374,21 @@ function SlideLayout({
         aria-hidden="true"
         className={`pointer-events-none absolute inset-0 h-full w-full object-cover ${imageClassName}`}
       />
+      <div
+        className="absolute inset-0 bg-black/25 bg-gradient-to-r from-black/75 via-black/45 to-black/10"
+        aria-hidden="true"
+      />
       <div className="relative z-10 mx-auto w-full max-w-7xl px-4 py-16 pb-24 md:py-20 md:pb-24">
-        <div className="max-w-lg rounded-2xl bg-white/90 p-6 md:max-w-xl md:rounded-none md:bg-transparent md:p-0">
-          <p className="text-xs font-semibold uppercase tracking-wider text-neutral-600">
+        <div className="max-w-lg p-6 md:max-w-xl md:p-0">
+          <p className="text-xs font-semibold uppercase tracking-wider text-white/85">
             {eyebrow}
           </p>
           {heading}
-          <ul className="mt-6 grid grid-cols-1 gap-x-6 gap-y-2 text-sm text-neutral-800 sm:grid-cols-2">
+          <ul className="mt-6 grid grid-cols-1 gap-x-6 gap-y-2 text-sm text-white sm:grid-cols-2">
             {bullets.map((item) => (
               <li key={item} className="flex items-center gap-2">
                 <span
-                  className="h-1.5 w-1.5 shrink-0 rounded-full bg-black"
+                  className="h-1.5 w-1.5 shrink-0 rounded-full bg-white"
                   aria-hidden="true"
                 />
                 <span>{item}</span>
@@ -394,18 +398,18 @@ function SlideLayout({
           <div className="mt-8 flex flex-wrap gap-3">
             <Link
               to={primary.to as never}
-              className="inline-block rounded-full bg-black px-6 py-3 font-semibold text-white transition hover:bg-neutral-800"
+              className="inline-block rounded-full bg-white px-6 py-3 font-semibold text-black transition hover:bg-neutral-200"
             >
               {primary.label}
             </Link>
             <Link
               to={secondary.to as never}
-              className="inline-block rounded-full border border-black bg-white px-6 py-3 font-semibold text-neutral-900 transition hover:bg-neutral-100"
+              className="inline-block rounded-full border border-white bg-white/10 px-6 py-3 font-semibold text-white backdrop-blur-sm transition hover:bg-white/20"
             >
               {secondary.label}
             </Link>
           </div>
-          {note && <p className="mt-4 text-sm text-neutral-700">{note}</p>}
+          {note && <p className="mt-4 text-sm text-white/85">{note}</p>}
         </div>
       </div>
     </div>
@@ -463,7 +467,7 @@ function Home() {
                 imageClassName="object-[72%_top] md:object-right-top"
                 eyebrow={site.licence}
                 heading={
-                  <h1 className="mt-2 text-4xl font-bold leading-tight text-neutral-900 md:text-5xl">
+                  <h1 className="mt-2 text-4xl font-bold leading-tight text-white drop-shadow-sm md:text-5xl">
                     {site.tagline}
                   </h1>
                 }
@@ -484,7 +488,7 @@ function Home() {
                 imageClassName="object-[72%_top] md:object-[70%_20%]"
                 eyebrow="Security Services"
                 heading={
-                  <h2 className="mt-2 text-4xl font-bold leading-tight text-neutral-900 md:text-5xl">
+                  <h2 className="mt-2 text-4xl font-bold leading-tight text-white drop-shadow-sm md:text-5xl">
                     Security Coverage Planned Around Your Needs
                   </h2>
                 }
@@ -508,7 +512,7 @@ function Home() {
                 imageClassName="object-[70%_top] md:object-[72%_15%]"
                 eyebrow="Quick. Reliable. Professional."
                 heading={
-                  <h2 className="mt-2 text-4xl font-bold leading-tight text-neutral-900 md:text-5xl">
+                  <h2 className="mt-2 text-4xl font-bold leading-tight text-white drop-shadow-sm md:text-5xl">
                     Find &amp; Book Trusted Security Personnel
                   </h2>
                 }
@@ -563,12 +567,9 @@ function Home() {
       </section>
 
       {/* Matched guards intro — image placeholder, photo to be added later */}
-      <section
-        aria-labelledby="match-guards-heading"
-        className="bg-[#faf6ef] max-w-7xl mx-auto"
-      >
-        <div className="grid lg:grid-cols-2">
-          <div className="flex items-center justify-center px-4 py-16 md:py-24">
+      <section aria-labelledby="match-guards-heading" className="bg-[#faf6ef] ">
+        <div className="grid lg:grid-cols-2 max-w-7xl mx-auto">
+          <div className="flex  items-center justify-center px-4 py-16 md:py-24">
             <div className="w-full max-w-xl">
               <h2
                 id="match-guards-heading"
@@ -670,9 +671,9 @@ function Home() {
       {/* For clients — image placeholder, photo to be added later */}
       <section
         aria-labelledby="ready-to-book-heading"
-        className="bg-[#faf6ef] max-w-7xl mx-auto"
+        className="bg-[#faf6ef] "
       >
-        <div className="grid lg:grid-cols-2">
+        <div className="grid lg:grid-cols-2 max-w-7xl mx-auto">
           <div className="flex items-center justify-center px-4 py-16 md:py-24">
             <div className="w-full max-w-xl">
               <p className="text-lg font-medium text-neutral-800">
@@ -707,9 +708,9 @@ function Home() {
       {/* For guards — image placeholder, photo to be added later */}
       <section
         aria-labelledby="next-assignment-heading"
-        className="bg-[#faf6ef] max-w-7xl mx-auto"
+        className="bg-[#faf6ef] "
       >
-        <div className="grid lg:grid-cols-2">
+        <div className="grid lg:grid-cols-2 max-w-7xl mx-auto">
           <ImagePlaceholder label="Guard image coming soon" />
           <div className="flex items-center justify-center px-4 py-16 md:py-24">
             <div className="w-full max-w-xl">
