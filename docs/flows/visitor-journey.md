@@ -12,9 +12,12 @@
 - **Route:** `/` · **Feature:** [Public pages](../features/public-pages.md) · **Known bugs:** None
 ### Step 2: Browse services and open detail *(Live)*
 - **Route:** `/services`, `/services/:slug` (unknown slug: 404)
-### Step 3: Register as client or guard *(Planned)*
-- **Route:** `/register/client`, `/register/guard` (placeholders)
-### Step 4: Submit request *(Planned)*
+### Step 3: Register as client or guard *(Scaffold Live, submit Planned)*
+- **Route:** `/register/client`, `/register/guard` (field lists per spec §5; submission not connected)
+### Step 4: Book a guard / submit request *(Scaffold Live)*
+- **Route:** `/book-guard` explains request → quote → final assignment; submission continues in [Request to booking](request-to-booking.md)
+### Step 5: FAQs, contact and legal pages *(Scaffold Live)*
+- **Route:** `/faqs`, `/contact`, `/privacy`, `/terms`, `/booking-terms`, `/cancellation-refund` (copy pending approval)
 
 ## Exit & Terminal States
 Registration then [Role sign-in](role-sign-in.md).

@@ -1,6 +1,8 @@
-import { createFileRoute } from '@tanstack/react-router'
-import { ComingSoon } from '#/components/dashboard-shell'
+import { createFileRoute, redirect } from '@tanstack/react-router'
 
+// Legacy URL kept as a redirect to the spec route (frontend-spec §3).
 export const Route = createFileRoute('/admin/_dash/super')({
-  component: () => <ComingSoon title="Super Admin" note="Admin users, permissions, platform configuration and audit logs." />,
+  beforeLoad: () => {
+    throw redirect({ to: '/admin' })
+  },
 })

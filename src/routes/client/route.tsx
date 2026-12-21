@@ -6,9 +6,14 @@ export const Route = createFileRoute('/client')({ component: Layout })
 
 const nav: NavItem[] = [
   { label: 'Overview', to: '/client' },
-  { label: 'New Request', to: '/client/requests/new' },
   { label: 'My Requests', to: '/client/requests' },
-  { label: 'Payments', to: '/client/payments' },
+  { label: 'New Request', to: '/client/requests/new' },
+  { label: 'Quotes', to: '/client/quotes' },
+  { label: 'Bookings', to: '/client/bookings' },
+  { label: 'Shifts', to: '/client/shifts' },
+  { label: 'Reports', to: '/client/reports' },
+  { label: 'Billing', to: '/client/billing' },
+  { label: 'Support', to: '/client/support' },
   { label: 'Profile', to: '/client/profile' },
 ]
 

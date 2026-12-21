@@ -6,6 +6,10 @@ export interface AuthUser {
   id: string
   email?: string
   role?: UserRole | string
+  /** Granular admin permissions from the API (spec §2.2). When present,
+   *  permission-aware navigation hides items the user cannot access;
+   *  undefined means "not supplied yet" (dev scaffold shows all items). */
+  permissions?: string[]
   [key: string]: unknown
 }
 

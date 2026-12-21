@@ -7,7 +7,7 @@
 - **Flows:** [Visitor journey](../flows/visitor-journey.md)
 
 ## Overview
-Header/footer layout and pages following the website concept (nav: Register As a Guard, Register As A Client, Services, About Us, Blogs, Log In, phone). Services seeded from `src/lib/site.ts` (10 services) until the admin-managed catalogue exists.
+Header/footer layout and pages following the website concept (primary nav: Home, About Us, Services, Blogs, FAQs, Contact; CTAs: Register as a Guard/Client, Book a Guard, Log In, phone). Services seeded from `src/lib/site.ts` (10 services, seeded use-cases/duties) until the admin-managed catalogue exists. Added scaffolds: `/book-guard`, `/faqs`, `/contact`, `/forgot-password`, `/reset-password`, legal pages (privacy/terms/booking-terms/cancellation-refund, pending approval) and `/blogs/:slug`.
 
 ## Key files
 - `src/routes/_public/*`, `src/components/site-header.tsx`, `src/components/site-footer.tsx`, `src/lib/site.ts`
@@ -22,4 +22,4 @@ Dev server returns 200 for each page and 404 for unknown service; typecheck and 
 - None yet.
 
 ## Limitations & follow-ups
-Hero imagery, logo asset, full About/Leadership content, FAQs, policies, locations, blog CMS, contact page.
+Hero imagery, logo asset, full About/Leadership content, approved FAQ/policy copy (scaffolds exist), locations, blog CMS content, contact form submission (scaffold only).

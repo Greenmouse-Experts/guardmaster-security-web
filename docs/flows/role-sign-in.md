@@ -12,8 +12,8 @@
 - Unauthenticated users go to `/login?redirect=...` (admin routes: `/admin/login`); wrong role goes to `/`. **Feature:** [Auth](../features/auth-foundation.md)
 ### Step 2: Sign in *(Planned)*
 - Real credentials. Today a DEV-only role switcher is used.
-### Step 3: Land on dashboard *(Live, placeholder)*
-- `/client`, `/guard`, `/admin`, `/admin/super`. **Feature:** [Dashboards](../features/dashboards.md)
+### Step 3: Land on dashboard *(Live, scaffold pages)*
+- `/client`, `/guard`, `/admin` (Super Admin uses the admin workspace; `/admin/super` redirects to `/admin`). All spec portal/admin routes render as scaffolds. **Feature:** [Dashboards](../features/dashboards.md), [Route scaffold](../features/route-scaffold.md)
 
 ## Exit & Terminal States
 Sign out clears the session and returns to `/`.

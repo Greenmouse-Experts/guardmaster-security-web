@@ -1,4 +1,4 @@
-import { HeadContent, Scripts, createRootRouteWithContext } from '@tanstack/react-router'
+import { HeadContent, Link, Scripts, createRootRouteWithContext } from '@tanstack/react-router'
 import { TanStackRouterDevtoolsPanel } from '@tanstack/react-router-devtools'
 import { TanStackDevtools } from '@tanstack/react-devtools'
 import { QueryClientProvider } from '@tanstack/react-query'
@@ -14,7 +14,7 @@ export const Route = createRootRouteWithContext<RouterContext>()({
     meta: [
       { charSet: 'utf-8' },
       { name: 'viewport', content: 'width=device-width, initial-scale=1' },
-      { title: 'Guardmaster Security Personnel Marketplace' },
+      { title: 'Guardmaster Securityhaus™ — Security Personnel Marketplace' },
     ],
     links: [
       { rel: 'stylesheet', href: appCss },
@@ -25,7 +25,24 @@ export const Route = createRootRouteWithContext<RouterContext>()({
     ],
   }),
   shellComponent: RootDocument,
+  notFoundComponent: RootNotFound,
 })
+
+function RootNotFound() {
+  return (
+    <main className="mx-auto max-w-xl px-4 py-24 text-center">
+      <p className="text-sm font-semibold tracking-widest text-neutral-500 uppercase">404</p>
+      <h1 className="mt-2 text-3xl font-bold">Page not found</h1>
+      <p className="mt-3 text-neutral-600">The page you are looking for does not exist or may have moved.</p>
+      <Link
+        to="/"
+        className="mt-6 inline-block rounded-lg bg-black px-6 py-3 font-semibold text-white hover:bg-neutral-800"
+      >
+        Back to home
+      </Link>
+    </main>
+  )
+}
 
 function RootDocument({ children }: { children: React.ReactNode }) {
   const { queryClient } = Route.useRouteContext()

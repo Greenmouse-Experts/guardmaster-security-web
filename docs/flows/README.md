@@ -11,3 +11,4 @@
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | 1 | [Visitor journey](visitor-journey.md) | Visitor | Partial | [Public pages](../features/public-pages.md) | — |
 | 2 | [Role sign-in](role-sign-in.md) | All roles | Partial | [Auth](../features/auth-foundation.md), [Dashboards](../features/dashboards.md) | — |
+| 3 | [Request to booking](request-to-booking.md) | Client / Guard / Admin | Partial | [Route scaffold](../features/route-scaffold.md) | — |

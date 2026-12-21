@@ -10,11 +10,12 @@
 | Auth foundation | Done | [doc](../features/auth-foundation.md) | [flow](../flows/role-sign-in.md) | Dev role switcher only |
 | Public website pages | Done | [doc](../features/public-pages.md) | [flow](../flows/visitor-journey.md) | Shell and seed content |
 | Role dashboards | Done | [doc](../features/dashboards.md) | [flow](../flows/role-sign-in.md) | Placeholder pages |
+| Route scaffold (82 spec routes) | Done (scaffold) | [doc](../features/route-scaffold.md) | [flows](../flows/request-to-booking.md) | All spec routes render; no API data yet |
 | shadcn/ui setup | Pending | — | — | Blocked: ui.shadcn.com unreachable |
 | Registration forms (client, guard) | Pending | — | [flow](../flows/visitor-journey.md) | MVP |
-| Guard KYC | Pending | — | — | MVP |
-| Service catalogue admin | Pending | — | — | MVP |
-| Requests, approval, dispatch | Pending | — | — | MVP |
+| Guard KYC | Pending | — | — | MVP (verification route scaffolded) |
+| Service catalogue admin | Pending | — | — | MVP (service routes scaffolded; seed copy in `site.ts`) |
+| Requests, approval, dispatch | Pending | — | [flow](../flows/request-to-booking.md) | MVP (routes scaffolded; backend pending) |
 | Payments, notifications, reports | Pending | — | — | Later |
 
 ## Active Bugs
@@ -27,3 +28,4 @@ None.
 | :--- | :--- | :--- |
 | Visitor journey | Partial | [visitor-journey.md](../flows/visitor-journey.md) |
 | Role sign-in | Partial | [role-sign-in.md](../flows/role-sign-in.md) |
+| Request to booking | Partial | [request-to-booking.md](../flows/request-to-booking.md) |

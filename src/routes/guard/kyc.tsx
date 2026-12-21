@@ -1,6 +1,8 @@
-import { createFileRoute } from '@tanstack/react-router'
-import { ComingSoon } from '#/components/dashboard-shell'
+import { createFileRoute, redirect } from '@tanstack/react-router'
 
+// Legacy URL kept as a redirect to the spec route (frontend-spec §3).
 export const Route = createFileRoute('/guard/kyc')({
-  component: () => <ComingSoon title="KYC & Documents" note="Upload and track verification documents." />,
+  beforeLoad: () => {
+    throw redirect({ to: '/guard/verification' })
+  },
 })

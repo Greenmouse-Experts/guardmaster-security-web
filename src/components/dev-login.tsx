@@ -5,7 +5,8 @@ const dashboards: Record<string, string> = {
   client: '/client',
   guard: '/guard',
   admin: '/admin',
-  super_admin: '/admin/super',
+  // Super Admin uses the admin workspace with elevated permissions (spec §2.4/§3.4).
+  super_admin: '/admin',
 }
 
 /** Development-only role switcher until the backend auth exists. */
@@ -22,7 +23,14 @@ export function DevLogin({ redirect }: { redirect?: string }) {
             key={role}
             className="rounded border px-3 py-1 hover:bg-neutral-100"
             onClick={() => {
-              persistSession('dev-token', { id: `dev-${role}`, email: `${role}@example.com`, role })
+              persistSession('dev-token', {
+                id: `dev-${role}`,
+                email: `${role}@example.com`,
+                role,
+                // Dev only: super admin carries the full permission set; other
+                // roles omit permissions until the backend supplies them.
+                ...(role === 'super_admin' ? { permissions: ['*'] } : {}),
+              })
               navigate({ to: (redirect ?? dashboards[role]) as never })
             }}
           >

@@ -1,6 +1,13 @@
 import { createFileRoute } from '@tanstack/react-router'
-import { ComingSoon } from '#/components/dashboard-shell'
+import { ScaffoldPage } from '#/components/scaffold'
 
 export const Route = createFileRoute('/client/requests/')({
-  component: () => <ComingSoon title="My Requests" note="Status tracking for submitted requests." />,
+  component: () => (
+    <ScaffoldPage
+      title="My Requests"
+      description="Submitted service requests and their administrative review status."
+      cards={[{"label": "Open requests"}, {"label": "Pending review"}, {"label": "Approved"}, {"label": "Rejected"}]}
+      columns={["Reference", "Service", "Status", "Submitted"]}
+    />
+  ),
 })

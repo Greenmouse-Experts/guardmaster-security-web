@@ -1,6 +1,8 @@
-import { createFileRoute } from '@tanstack/react-router'
-import { ComingSoon } from '#/components/dashboard-shell'
+import { createFileRoute, redirect } from '@tanstack/react-router'
 
+// Legacy URL kept as a redirect to the spec route (frontend-spec §3).
 export const Route = createFileRoute('/guard/assignments')({
-  component: () => <ComingSoon title="Assignments" note="Accept or decline dispatches and update service progress." />,
+  beforeLoad: () => {
+    throw redirect({ to: '/guard/offers' })
+  },
 })

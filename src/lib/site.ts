@@ -10,27 +10,110 @@ export interface Service {
   name: string
   summary: string
   image: string
+  /** Seed catalogue copy pending the admin-managed catalogue (spec §6, §12).
+   *  Replace with approved API/CMS content before launch. */
+  useCases: string[]
+  duties: string[]
 }
 
 // Seed catalogue from the website concept; admins will manage this list later.
 export const services: Service[] = [
-  { slug: 'mobile-patrol-security', name: 'Mobile Patrol Security', summary: 'Visible patrols and rapid response across multiple sites.', image: '/images/services/mobile-patrol-security.png' },
-  { slug: 'residential-security', name: 'Residential Security', summary: 'Protection for homes, condominiums and residential communities.', image: '/images/services/residential-security.png' },
-  { slug: 'event-security', name: 'Event Security', summary: 'Crowd control, access management and safety for events.', image: '/images/services/event-security.png' },
-  { slug: 'corporate-security', name: 'Corporate Security', summary: 'Professional protection for offices, staff and corporate assets.', image: '/images/services/corporate-security.png' },
-  { slug: 'school-security', name: 'School Security', summary: 'Safe campuses through vigilant, courteous guarding.', image: '/images/services/school-security.png' },
-  { slug: 'concierge-security', name: 'Concierge Security', summary: 'Front-desk presence combining hospitality with security.', image: '/images/services/concierge-security.png' },
-  { slug: 'private-security', name: 'Private Security', summary: 'Discreet personal and private-property protection.', image: '/images/services/private-security.png' },
-  { slug: 'loss-prevention-services', name: 'Loss Prevention Services', summary: 'Retail loss prevention and asset protection controls.', image: '/images/services/loss-prevention-services.png' },
-  { slug: 'hospital-security', name: 'Hospital Security', summary: 'Calm, trained security for healthcare environments.', image: '/images/services/hospital-security.png' },
-  { slug: 'construction-site-security', name: 'Construction Site Security', summary: 'Theft deterrence and access control for active sites.', image: '/images/services/construction-site-security.png' },
+  {
+    slug: 'mobile-patrol-security',
+    name: 'Mobile Patrol Security',
+    summary: 'Visible patrols and rapid response across multiple sites.',
+    image: '/images/services/mobile-patrol-security.png',
+    useCases: ['Multi-site properties needing periodic checks', 'Perimeter and lot monitoring outside staffed hours'],
+    duties: ['Scheduled and random patrols with checkpoint reporting', 'Lock-up, alarm response and incident escalation'],
+  },
+  {
+    slug: 'residential-security',
+    name: 'Residential Security',
+    summary: 'Protection for homes, condominiums and residential communities.',
+    image: '/images/services/residential-security.png',
+    useCases: ['Condominiums and gated communities', 'Private residences needing a consistent guard presence'],
+    duties: ['Access control and visitor management', 'Common-area patrols and incident reporting'],
+  },
+  {
+    slug: 'event-security',
+    name: 'Event Security',
+    summary: 'Crowd control, access management and safety for events.',
+    image: '/images/services/event-security.png',
+    useCases: ['Public and private events of varying size', 'Venues needing entry screening and crowd management'],
+    duties: ['Ticket and credential checks', 'Crowd monitoring and safe egress support'],
+  },
+  {
+    slug: 'corporate-security',
+    name: 'Corporate Security',
+    summary: 'Professional protection for offices, staff and corporate assets.',
+    image: '/images/services/corporate-security.png',
+    useCases: ['Offices and corporate campuses', 'Reception and loading-dock coverage'],
+    duties: ['Lobby access control and visitor escort procedures', 'Patrols, alarm response and incident reporting'],
+  },
+  {
+    slug: 'school-security',
+    name: 'School Security',
+    summary: 'Safe campuses through vigilant, courteous guarding.',
+    image: '/images/services/school-security.png',
+    useCases: ['Schools and campuses', 'After-hours and event coverage'],
+    duties: ['Entry screening and visitor sign-in', 'Perimeter patrols and emergency-response support'],
+  },
+  {
+    slug: 'concierge-security',
+    name: 'Concierge Security',
+    summary: 'Front-desk presence combining hospitality with security.',
+    image: '/images/services/concierge-security.png',
+    useCases: ['Residential hotel-style buildings', 'Corporate front desks needing a service-first presence'],
+    duties: ['Concierge and parcel handling', 'Access control with a hospitality standard'],
+  },
+  {
+    slug: 'private-security',
+    name: 'Private Security',
+    summary: 'Discreet personal and private-property protection.',
+    image: '/images/services/private-security.png',
+    useCases: ['Individuals needing close, discreet protection', 'Private properties and estates'],
+    duties: ['Personal protection within approved scope', 'Property checks and access management'],
+  },
+  {
+    slug: 'loss-prevention-services',
+    name: 'Loss Prevention Services',
+    summary: 'Retail loss prevention and asset protection controls.',
+    image: '/images/services/loss-prevention-services.png',
+    useCases: ['Retail stores and distribution points', 'High-shrinkage environments'],
+    duties: ['Floor presence and deterrence', 'Incident documentation and recovery support within legal scope'],
+  },
+  {
+    slug: 'hospital-security',
+    name: 'Hospital Security',
+    summary: 'Calm, trained security for healthcare environments.',
+    image: '/images/services/hospital-security.png',
+    useCases: ['Hospitals and clinics', 'Facilities needing de-escalation-capable guards'],
+    duties: ['Access control and wayfinding support', 'De-escalation and incident response assistance'],
+  },
+  {
+    slug: 'construction-site-security',
+    name: 'Construction Site Security',
+    summary: 'Theft deterrence and access control for active sites.',
+    image: '/images/services/construction-site-security.png',
+    useCases: ['Active construction sites', 'Sites storing equipment and materials overnight'],
+    duties: ['Gate access control and delivery checks', 'Night patrols and theft reporting'],
+  },
 ]
 
+/** Primary public navigation (frontend-spec §4.1). */
 export const publicNav = [
-  { label: 'Register As a Guard', to: '/register/guard' },
-  { label: 'Register As A Client', to: '/register/client' },
-  { label: 'Services', to: '/services' },
+  { label: 'Home', to: '/' },
   { label: 'About Us', to: '/about' },
+  { label: 'Services', to: '/services' },
   { label: 'Blogs', to: '/blogs' },
+  { label: 'FAQs', to: '/faqs' },
+  { label: 'Contact', to: '/contact' },
+] as const
+
+/** Public call-to-action links (frontend-spec §4.1). */
+export const publicCtas = [
+  { label: 'Register as a Guard', to: '/register/guard' },
+  { label: 'Register as a Client', to: '/register/client' },
+  { label: 'Book a Guard', to: '/book-guard' },
   { label: 'Log In', to: '/login' },
 ] as const

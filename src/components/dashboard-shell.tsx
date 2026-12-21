@@ -6,18 +6,26 @@ import { site } from '#/lib/site'
 export interface NavItem {
   label: string
   to: LinkProps['to']
+  /** Optional granular permission (spec §2.2). Hidden only when the signed-in
+   *  user carries a permissions list that does not include it. Hiding a menu
+   *  item is never the access control — the backend enforces permissions. */
+  permission?: string
 }
 
 export function DashboardShell({ title, nav }: { title: string; nav: NavItem[] }) {
   const user = useAuthStore((s) => s.user)
+  const permissions = user?.permissions
+  const visibleNav = permissions
+    ? nav.filter((n) => !n.permission || permissions.includes('*') || permissions.includes(n.permission))
+    : nav
   const navigate = useNavigate()
   return (
     <div className="flex min-h-screen flex-col md:flex-row">
-      <aside className="border-b bg-black p-4 text-white md:w-60 md:border-b-0">
+      <aside className="border-b bg-black p-4 text-white md:flex md:w-64 md:shrink-0 md:flex-col md:border-b-0">
         <p className="text-sm font-bold uppercase">{site.name}</p>
         <p className="mb-4 text-xs text-white/60">{title}</p>
-        <nav className="flex gap-2 overflow-x-auto md:flex-col">
-          {nav.map((n) => (
+        <nav className="flex gap-2 overflow-x-auto md:max-h-[calc(100vh-10rem)] md:flex-col md:overflow-x-visible md:overflow-y-auto">
+          {visibleNav.map((n) => (
             <Link
               key={n.label}
               to={n.to}
@@ -60,13 +68,14 @@ export function PageHeading({ title, children }: { title: string; children?: Rea
   )
 }
 
-export function StatCards({ items }: { items: string[] }) {
+export function StatCards({ items }: { items: Array<string | { label: string; value?: string }> }) {
+  const cards = items.map((i) => (typeof i === 'string' ? { label: i } : i))
   return (
     <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-      {items.map((label) => (
-        <div key={label} className="rounded-lg border bg-white p-4">
-          <p className="text-sm text-neutral-600">{label}</p>
-          <p className="mt-2 text-2xl font-semibold">—</p>
+      {cards.map((c) => (
+        <div key={c.label} className="rounded-lg border bg-white p-4">
+          <p className="text-sm text-neutral-600">{c.label}</p>
+          <p className="mt-2 text-2xl font-semibold">{c.value ?? '—'}</p>
         </div>
       ))}
     </div>

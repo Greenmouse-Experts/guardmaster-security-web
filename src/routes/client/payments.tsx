@@ -1,6 +1,8 @@
-import { createFileRoute } from '@tanstack/react-router'
-import { ComingSoon } from '#/components/dashboard-shell'
+import { createFileRoute, redirect } from '@tanstack/react-router'
 
+// Legacy URL kept as a redirect to the spec route (frontend-spec §3).
 export const Route = createFileRoute('/client/payments')({
-  component: () => <ComingSoon title="Payments" note="Invoices and payment history." />,
+  beforeLoad: () => {
+    throw redirect({ to: '/client/billing' })
+  },
 })

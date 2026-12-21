@@ -15,32 +15,85 @@ import { Route as ClientRouteRouteImport } from './routes/client/route'
 import { Route as GuardRouteRouteImport } from './routes/guard/route'
 import { Route as PublicIndexRouteImport } from './routes/_public/index'
 import { Route as PublicAboutRouteImport } from './routes/_public/about'
-import { Route as PublicBlogsRouteImport } from './routes/_public/blogs'
+import { Route as PublicBookGuardRouteImport } from './routes/_public/book-guard'
+import { Route as PublicBookingTermsRouteImport } from './routes/_public/booking-terms'
+import { Route as PublicCancellationRefundRouteImport } from './routes/_public/cancellation-refund'
+import { Route as PublicContactRouteImport } from './routes/_public/contact'
+import { Route as PublicFaqsRouteImport } from './routes/_public/faqs'
+import { Route as PublicForgotPasswordRouteImport } from './routes/_public/forgot-password'
 import { Route as PublicLoginRouteImport } from './routes/_public/login'
+import { Route as PublicPrivacyRouteImport } from './routes/_public/privacy'
+import { Route as PublicResetPasswordRouteImport } from './routes/_public/reset-password'
+import { Route as PublicTermsRouteImport } from './routes/_public/terms'
 import { Route as AdminDashRouteRouteImport } from './routes/admin/_dash/route'
 import { Route as AdminLoginRouteImport } from './routes/admin/login'
 import { Route as ClientIndexRouteImport } from './routes/client/index'
 import { Route as ClientPaymentsRouteImport } from './routes/client/payments'
 import { Route as ClientProfileRouteImport } from './routes/client/profile'
+import { Route as ClientSupportRouteImport } from './routes/client/support'
 import { Route as GuardIndexRouteImport } from './routes/guard/index'
 import { Route as GuardAssignmentsRouteImport } from './routes/guard/assignments'
+import { Route as GuardAvailabilityRouteImport } from './routes/guard/availability'
 import { Route as GuardEarningsRouteImport } from './routes/guard/earnings'
 import { Route as GuardKycRouteImport } from './routes/guard/kyc'
+import { Route as GuardNotificationsRouteImport } from './routes/guard/notifications'
 import { Route as GuardProfileRouteImport } from './routes/guard/profile'
+import { Route as GuardVerificationRouteImport } from './routes/guard/verification'
+import { Route as PublicBlogsIndexRouteImport } from './routes/_public/blogs/index'
+import { Route as PublicBlogsSlugRouteImport } from './routes/_public/blogs/$slug'
 import { Route as PublicRegisterClientRouteImport } from './routes/_public/register/client'
 import { Route as PublicRegisterGuardRouteImport } from './routes/_public/register/guard'
 import { Route as PublicServicesIndexRouteImport } from './routes/_public/services/index'
 import { Route as PublicServicesSlugRouteImport } from './routes/_public/services/$slug'
 import { Route as AdminDashIndexRouteImport } from './routes/admin/_dash/index'
-import { Route as AdminDashClientsRouteImport } from './routes/admin/_dash/clients'
-import { Route as AdminDashGuardsRouteImport } from './routes/admin/_dash/guards'
+import { Route as AdminDashAuditLogsRouteImport } from './routes/admin/_dash/audit-logs'
+import { Route as AdminDashComplaintsRouteImport } from './routes/admin/_dash/complaints'
+import { Route as AdminDashContentRouteImport } from './routes/admin/_dash/content'
+import { Route as AdminDashIncidentsRouteImport } from './routes/admin/_dash/incidents'
+import { Route as AdminDashNotificationsRouteImport } from './routes/admin/_dash/notifications'
 import { Route as AdminDashPaymentsRouteImport } from './routes/admin/_dash/payments'
+import { Route as AdminDashPayoutsRouteImport } from './routes/admin/_dash/payouts'
 import { Route as AdminDashReportsRouteImport } from './routes/admin/_dash/reports'
-import { Route as AdminDashRequestsRouteImport } from './routes/admin/_dash/requests'
-import { Route as AdminDashServicesRouteImport } from './routes/admin/_dash/services'
+import { Route as AdminDashRolesRouteImport } from './routes/admin/_dash/roles'
+import { Route as AdminDashSettingsRouteImport } from './routes/admin/_dash/settings'
+import { Route as AdminDashShiftReportsRouteImport } from './routes/admin/_dash/shift-reports'
+import { Route as AdminDashShiftsRouteImport } from './routes/admin/_dash/shifts'
+import { Route as AdminDashShortlistsRouteImport } from './routes/admin/_dash/shortlists'
+import { Route as AdminDashSiteBriefsRouteImport } from './routes/admin/_dash/site-briefs'
 import { Route as AdminDashSuperRouteImport } from './routes/admin/_dash/super'
+import { Route as AdminDashTeamRouteImport } from './routes/admin/_dash/team'
+import { Route as AdminDashVerificationRouteImport } from './routes/admin/_dash/verification'
+import { Route as ClientBillingIndexRouteImport } from './routes/client/billing/index'
+import { Route as ClientBookingsIndexRouteImport } from './routes/client/bookings/index'
+import { Route as ClientBookingsIdRouteImport } from './routes/client/bookings/$id'
+import { Route as ClientQuotesIndexRouteImport } from './routes/client/quotes/index'
+import { Route as ClientQuotesIdRouteImport } from './routes/client/quotes/$id'
+import { Route as ClientReportsIndexRouteImport } from './routes/client/reports/index'
 import { Route as ClientRequestsIndexRouteImport } from './routes/client/requests/index'
+import { Route as ClientRequestsIdRouteImport } from './routes/client/requests/$id'
 import { Route as ClientRequestsNewRouteImport } from './routes/client/requests/new'
+import { Route as ClientShiftsIndexRouteImport } from './routes/client/shifts/index'
+import { Route as ClientShortlistIdRouteImport } from './routes/client/shortlist/$id'
+import { Route as GuardIncidentsNewRouteImport } from './routes/guard/incidents/new'
+import { Route as GuardOffersIndexRouteImport } from './routes/guard/offers/index'
+import { Route as GuardOffersIdRouteImport } from './routes/guard/offers/$id'
+import { Route as GuardReportsIndexRouteImport } from './routes/guard/reports/index'
+import { Route as GuardShiftsIndexRouteImport } from './routes/guard/shifts/index'
+import { Route as AdminDashAssignmentsIndexRouteImport } from './routes/admin/_dash/assignments/index'
+import { Route as AdminDashAssignmentsIdRouteImport } from './routes/admin/_dash/assignments/$id'
+import { Route as AdminDashClientsIndexRouteImport } from './routes/admin/_dash/clients/index'
+import { Route as AdminDashClientsIdRouteImport } from './routes/admin/_dash/clients/$id'
+import { Route as AdminDashGuardsIndexRouteImport } from './routes/admin/_dash/guards/index'
+import { Route as AdminDashGuardsIdRouteImport } from './routes/admin/_dash/guards/$id'
+import { Route as AdminDashGuardsNewRouteImport } from './routes/admin/_dash/guards/new'
+import { Route as AdminDashQuotesIndexRouteImport } from './routes/admin/_dash/quotes/index'
+import { Route as AdminDashQuotesIdRouteImport } from './routes/admin/_dash/quotes/$id'
+import { Route as AdminDashRequestsIndexRouteImport } from './routes/admin/_dash/requests/index'
+import { Route as AdminDashRequestsIdRouteImport } from './routes/admin/_dash/requests/$id'
+import { Route as AdminDashServicesIndexRouteImport } from './routes/admin/_dash/services/index'
+import { Route as AdminDashServicesIdRouteImport } from './routes/admin/_dash/services/$id'
+import { Route as GuardShiftsIdIndexRouteImport } from './routes/guard/shifts/$id/index'
+import { Route as GuardShiftsIdReportRouteImport } from './routes/guard/shifts/$id/report'
 
 const PublicRouteRoute = PublicRouteRouteImport.update({
   id: '/_public',
@@ -71,14 +124,55 @@ const PublicAboutRoute = PublicAboutRouteImport.update({
   path: '/about',
   getParentRoute: () => PublicRouteRoute,
 } as any)
-const PublicBlogsRoute = PublicBlogsRouteImport.update({
-  id: '/blogs',
-  path: '/blogs',
+const PublicBookGuardRoute = PublicBookGuardRouteImport.update({
+  id: '/book-guard',
+  path: '/book-guard',
+  getParentRoute: () => PublicRouteRoute,
+} as any)
+const PublicBookingTermsRoute = PublicBookingTermsRouteImport.update({
+  id: '/booking-terms',
+  path: '/booking-terms',
+  getParentRoute: () => PublicRouteRoute,
+} as any)
+const PublicCancellationRefundRoute =
+  PublicCancellationRefundRouteImport.update({
+    id: '/cancellation-refund',
+    path: '/cancellation-refund',
+    getParentRoute: () => PublicRouteRoute,
+  } as any)
+const PublicContactRoute = PublicContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
+  getParentRoute: () => PublicRouteRoute,
+} as any)
+const PublicFaqsRoute = PublicFaqsRouteImport.update({
+  id: '/faqs',
+  path: '/faqs',
+  getParentRoute: () => PublicRouteRoute,
+} as any)
+const PublicForgotPasswordRoute = PublicForgotPasswordRouteImport.update({
+  id: '/forgot-password',
+  path: '/forgot-password',
   getParentRoute: () => PublicRouteRoute,
 } as any)
 const PublicLoginRoute = PublicLoginRouteImport.update({
   id: '/login',
   path: '/login',
+  getParentRoute: () => PublicRouteRoute,
+} as any)
+const PublicPrivacyRoute = PublicPrivacyRouteImport.update({
+  id: '/privacy',
+  path: '/privacy',
+  getParentRoute: () => PublicRouteRoute,
+} as any)
+const PublicResetPasswordRoute = PublicResetPasswordRouteImport.update({
+  id: '/reset-password',
+  path: '/reset-password',
+  getParentRoute: () => PublicRouteRoute,
+} as any)
+const PublicTermsRoute = PublicTermsRouteImport.update({
+  id: '/terms',
+  path: '/terms',
   getParentRoute: () => PublicRouteRoute,
 } as any)
 const AdminDashRouteRoute = AdminDashRouteRouteImport.update({
@@ -105,6 +199,11 @@ const ClientProfileRoute = ClientProfileRouteImport.update({
   path: '/profile',
   getParentRoute: () => ClientRouteRoute,
 } as any)
+const ClientSupportRoute = ClientSupportRouteImport.update({
+  id: '/support',
+  path: '/support',
+  getParentRoute: () => ClientRouteRoute,
+} as any)
 const GuardIndexRoute = GuardIndexRouteImport.update({
   id: '/',
   path: '/',
@@ -113,6 +212,11 @@ const GuardIndexRoute = GuardIndexRouteImport.update({
 const GuardAssignmentsRoute = GuardAssignmentsRouteImport.update({
   id: '/assignments',
   path: '/assignments',
+  getParentRoute: () => GuardRouteRoute,
+} as any)
+const GuardAvailabilityRoute = GuardAvailabilityRouteImport.update({
+  id: '/availability',
+  path: '/availability',
   getParentRoute: () => GuardRouteRoute,
 } as any)
 const GuardEarningsRoute = GuardEarningsRouteImport.update({
@@ -125,10 +229,30 @@ const GuardKycRoute = GuardKycRouteImport.update({
   path: '/kyc',
   getParentRoute: () => GuardRouteRoute,
 } as any)
+const GuardNotificationsRoute = GuardNotificationsRouteImport.update({
+  id: '/notifications',
+  path: '/notifications',
+  getParentRoute: () => GuardRouteRoute,
+} as any)
 const GuardProfileRoute = GuardProfileRouteImport.update({
   id: '/profile',
   path: '/profile',
   getParentRoute: () => GuardRouteRoute,
+} as any)
+const GuardVerificationRoute = GuardVerificationRouteImport.update({
+  id: '/verification',
+  path: '/verification',
+  getParentRoute: () => GuardRouteRoute,
+} as any)
+const PublicBlogsIndexRoute = PublicBlogsIndexRouteImport.update({
+  id: '/blogs/',
+  path: '/blogs/',
+  getParentRoute: () => PublicRouteRoute,
+} as any)
+const PublicBlogsSlugRoute = PublicBlogsSlugRouteImport.update({
+  id: '/blogs/$slug',
+  path: '/blogs/$slug',
+  getParentRoute: () => PublicRouteRoute,
 } as any)
 const PublicRegisterClientRoute = PublicRegisterClientRouteImport.update({
   id: '/register/client',
@@ -155,14 +279,29 @@ const AdminDashIndexRoute = AdminDashIndexRouteImport.update({
   path: '/',
   getParentRoute: () => AdminDashRouteRoute,
 } as any)
-const AdminDashClientsRoute = AdminDashClientsRouteImport.update({
-  id: '/clients',
-  path: '/clients',
+const AdminDashAuditLogsRoute = AdminDashAuditLogsRouteImport.update({
+  id: '/audit-logs',
+  path: '/audit-logs',
   getParentRoute: () => AdminDashRouteRoute,
 } as any)
-const AdminDashGuardsRoute = AdminDashGuardsRouteImport.update({
-  id: '/guards',
-  path: '/guards',
+const AdminDashComplaintsRoute = AdminDashComplaintsRouteImport.update({
+  id: '/complaints',
+  path: '/complaints',
+  getParentRoute: () => AdminDashRouteRoute,
+} as any)
+const AdminDashContentRoute = AdminDashContentRouteImport.update({
+  id: '/content',
+  path: '/content',
+  getParentRoute: () => AdminDashRouteRoute,
+} as any)
+const AdminDashIncidentsRoute = AdminDashIncidentsRouteImport.update({
+  id: '/incidents',
+  path: '/incidents',
+  getParentRoute: () => AdminDashRouteRoute,
+} as any)
+const AdminDashNotificationsRoute = AdminDashNotificationsRouteImport.update({
+  id: '/notifications',
+  path: '/notifications',
   getParentRoute: () => AdminDashRouteRoute,
 } as any)
 const AdminDashPaymentsRoute = AdminDashPaymentsRouteImport.update({
@@ -170,19 +309,44 @@ const AdminDashPaymentsRoute = AdminDashPaymentsRouteImport.update({
   path: '/payments',
   getParentRoute: () => AdminDashRouteRoute,
 } as any)
+const AdminDashPayoutsRoute = AdminDashPayoutsRouteImport.update({
+  id: '/payouts',
+  path: '/payouts',
+  getParentRoute: () => AdminDashRouteRoute,
+} as any)
 const AdminDashReportsRoute = AdminDashReportsRouteImport.update({
   id: '/reports',
   path: '/reports',
   getParentRoute: () => AdminDashRouteRoute,
 } as any)
-const AdminDashRequestsRoute = AdminDashRequestsRouteImport.update({
-  id: '/requests',
-  path: '/requests',
+const AdminDashRolesRoute = AdminDashRolesRouteImport.update({
+  id: '/roles',
+  path: '/roles',
   getParentRoute: () => AdminDashRouteRoute,
 } as any)
-const AdminDashServicesRoute = AdminDashServicesRouteImport.update({
-  id: '/services',
-  path: '/services',
+const AdminDashSettingsRoute = AdminDashSettingsRouteImport.update({
+  id: '/settings',
+  path: '/settings',
+  getParentRoute: () => AdminDashRouteRoute,
+} as any)
+const AdminDashShiftReportsRoute = AdminDashShiftReportsRouteImport.update({
+  id: '/shift-reports',
+  path: '/shift-reports',
+  getParentRoute: () => AdminDashRouteRoute,
+} as any)
+const AdminDashShiftsRoute = AdminDashShiftsRouteImport.update({
+  id: '/shifts',
+  path: '/shifts',
+  getParentRoute: () => AdminDashRouteRoute,
+} as any)
+const AdminDashShortlistsRoute = AdminDashShortlistsRouteImport.update({
+  id: '/shortlists',
+  path: '/shortlists',
+  getParentRoute: () => AdminDashRouteRoute,
+} as any)
+const AdminDashSiteBriefsRoute = AdminDashSiteBriefsRouteImport.update({
+  id: '/site-briefs',
+  path: '/site-briefs',
   getParentRoute: () => AdminDashRouteRoute,
 } as any)
 const AdminDashSuperRoute = AdminDashSuperRouteImport.update({
@@ -190,15 +354,171 @@ const AdminDashSuperRoute = AdminDashSuperRouteImport.update({
   path: '/super',
   getParentRoute: () => AdminDashRouteRoute,
 } as any)
+const AdminDashTeamRoute = AdminDashTeamRouteImport.update({
+  id: '/team',
+  path: '/team',
+  getParentRoute: () => AdminDashRouteRoute,
+} as any)
+const AdminDashVerificationRoute = AdminDashVerificationRouteImport.update({
+  id: '/verification',
+  path: '/verification',
+  getParentRoute: () => AdminDashRouteRoute,
+} as any)
+const ClientBillingIndexRoute = ClientBillingIndexRouteImport.update({
+  id: '/billing/',
+  path: '/billing/',
+  getParentRoute: () => ClientRouteRoute,
+} as any)
+const ClientBookingsIndexRoute = ClientBookingsIndexRouteImport.update({
+  id: '/bookings/',
+  path: '/bookings/',
+  getParentRoute: () => ClientRouteRoute,
+} as any)
+const ClientBookingsIdRoute = ClientBookingsIdRouteImport.update({
+  id: '/bookings/$id',
+  path: '/bookings/$id',
+  getParentRoute: () => ClientRouteRoute,
+} as any)
+const ClientQuotesIndexRoute = ClientQuotesIndexRouteImport.update({
+  id: '/quotes/',
+  path: '/quotes/',
+  getParentRoute: () => ClientRouteRoute,
+} as any)
+const ClientQuotesIdRoute = ClientQuotesIdRouteImport.update({
+  id: '/quotes/$id',
+  path: '/quotes/$id',
+  getParentRoute: () => ClientRouteRoute,
+} as any)
+const ClientReportsIndexRoute = ClientReportsIndexRouteImport.update({
+  id: '/reports/',
+  path: '/reports/',
+  getParentRoute: () => ClientRouteRoute,
+} as any)
 const ClientRequestsIndexRoute = ClientRequestsIndexRouteImport.update({
   id: '/requests/',
   path: '/requests/',
+  getParentRoute: () => ClientRouteRoute,
+} as any)
+const ClientRequestsIdRoute = ClientRequestsIdRouteImport.update({
+  id: '/requests/$id',
+  path: '/requests/$id',
   getParentRoute: () => ClientRouteRoute,
 } as any)
 const ClientRequestsNewRoute = ClientRequestsNewRouteImport.update({
   id: '/requests/new',
   path: '/requests/new',
   getParentRoute: () => ClientRouteRoute,
+} as any)
+const ClientShiftsIndexRoute = ClientShiftsIndexRouteImport.update({
+  id: '/shifts/',
+  path: '/shifts/',
+  getParentRoute: () => ClientRouteRoute,
+} as any)
+const ClientShortlistIdRoute = ClientShortlistIdRouteImport.update({
+  id: '/shortlist/$id',
+  path: '/shortlist/$id',
+  getParentRoute: () => ClientRouteRoute,
+} as any)
+const GuardIncidentsNewRoute = GuardIncidentsNewRouteImport.update({
+  id: '/incidents/new',
+  path: '/incidents/new',
+  getParentRoute: () => GuardRouteRoute,
+} as any)
+const GuardOffersIndexRoute = GuardOffersIndexRouteImport.update({
+  id: '/offers/',
+  path: '/offers/',
+  getParentRoute: () => GuardRouteRoute,
+} as any)
+const GuardOffersIdRoute = GuardOffersIdRouteImport.update({
+  id: '/offers/$id',
+  path: '/offers/$id',
+  getParentRoute: () => GuardRouteRoute,
+} as any)
+const GuardReportsIndexRoute = GuardReportsIndexRouteImport.update({
+  id: '/reports/',
+  path: '/reports/',
+  getParentRoute: () => GuardRouteRoute,
+} as any)
+const GuardShiftsIndexRoute = GuardShiftsIndexRouteImport.update({
+  id: '/shifts/',
+  path: '/shifts/',
+  getParentRoute: () => GuardRouteRoute,
+} as any)
+const AdminDashAssignmentsIndexRoute =
+  AdminDashAssignmentsIndexRouteImport.update({
+    id: '/assignments/',
+    path: '/assignments/',
+    getParentRoute: () => AdminDashRouteRoute,
+  } as any)
+const AdminDashAssignmentsIdRoute = AdminDashAssignmentsIdRouteImport.update({
+  id: '/assignments/$id',
+  path: '/assignments/$id',
+  getParentRoute: () => AdminDashRouteRoute,
+} as any)
+const AdminDashClientsIndexRoute = AdminDashClientsIndexRouteImport.update({
+  id: '/clients/',
+  path: '/clients/',
+  getParentRoute: () => AdminDashRouteRoute,
+} as any)
+const AdminDashClientsIdRoute = AdminDashClientsIdRouteImport.update({
+  id: '/clients/$id',
+  path: '/clients/$id',
+  getParentRoute: () => AdminDashRouteRoute,
+} as any)
+const AdminDashGuardsIndexRoute = AdminDashGuardsIndexRouteImport.update({
+  id: '/guards/',
+  path: '/guards/',
+  getParentRoute: () => AdminDashRouteRoute,
+} as any)
+const AdminDashGuardsIdRoute = AdminDashGuardsIdRouteImport.update({
+  id: '/guards/$id',
+  path: '/guards/$id',
+  getParentRoute: () => AdminDashRouteRoute,
+} as any)
+const AdminDashGuardsNewRoute = AdminDashGuardsNewRouteImport.update({
+  id: '/guards/new',
+  path: '/guards/new',
+  getParentRoute: () => AdminDashRouteRoute,
+} as any)
+const AdminDashQuotesIndexRoute = AdminDashQuotesIndexRouteImport.update({
+  id: '/quotes/',
+  path: '/quotes/',
+  getParentRoute: () => AdminDashRouteRoute,
+} as any)
+const AdminDashQuotesIdRoute = AdminDashQuotesIdRouteImport.update({
+  id: '/quotes/$id',
+  path: '/quotes/$id',
+  getParentRoute: () => AdminDashRouteRoute,
+} as any)
+const AdminDashRequestsIndexRoute = AdminDashRequestsIndexRouteImport.update({
+  id: '/requests/',
+  path: '/requests/',
+  getParentRoute: () => AdminDashRouteRoute,
+} as any)
+const AdminDashRequestsIdRoute = AdminDashRequestsIdRouteImport.update({
+  id: '/requests/$id',
+  path: '/requests/$id',
+  getParentRoute: () => AdminDashRouteRoute,
+} as any)
+const AdminDashServicesIndexRoute = AdminDashServicesIndexRouteImport.update({
+  id: '/services/',
+  path: '/services/',
+  getParentRoute: () => AdminDashRouteRoute,
+} as any)
+const AdminDashServicesIdRoute = AdminDashServicesIdRouteImport.update({
+  id: '/services/$id',
+  path: '/services/$id',
+  getParentRoute: () => AdminDashRouteRoute,
+} as any)
+const GuardShiftsIdIndexRoute = GuardShiftsIdIndexRouteImport.update({
+  id: '/shifts/$id/',
+  path: '/shifts/$id/',
+  getParentRoute: () => GuardRouteRoute,
+} as any)
+const GuardShiftsIdReportRoute = GuardShiftsIdReportRouteImport.update({
+  id: '/shifts/$id/report',
+  path: '/shifts/$id/report',
+  getParentRoute: () => GuardRouteRoute,
 } as any)
 
 export interface FileRoutesByFullPath {
@@ -207,60 +527,166 @@ export interface FileRoutesByFullPath {
   '/client': typeof ClientRouteRouteWithChildren
   '/guard': typeof GuardRouteRouteWithChildren
   '/about': typeof PublicAboutRoute
-  '/blogs': typeof PublicBlogsRoute
+  '/book-guard': typeof PublicBookGuardRoute
+  '/booking-terms': typeof PublicBookingTermsRoute
+  '/cancellation-refund': typeof PublicCancellationRefundRoute
+  '/contact': typeof PublicContactRoute
+  '/faqs': typeof PublicFaqsRoute
+  '/forgot-password': typeof PublicForgotPasswordRoute
   '/login': typeof PublicLoginRoute
+  '/privacy': typeof PublicPrivacyRoute
+  '/reset-password': typeof PublicResetPasswordRoute
+  '/terms': typeof PublicTermsRoute
   '/admin/login': typeof AdminLoginRoute
   '/client/payments': typeof ClientPaymentsRoute
   '/client/profile': typeof ClientProfileRoute
+  '/client/support': typeof ClientSupportRoute
   '/guard/assignments': typeof GuardAssignmentsRoute
+  '/guard/availability': typeof GuardAvailabilityRoute
   '/guard/earnings': typeof GuardEarningsRoute
   '/guard/kyc': typeof GuardKycRoute
+  '/guard/notifications': typeof GuardNotificationsRoute
   '/guard/profile': typeof GuardProfileRoute
+  '/guard/verification': typeof GuardVerificationRoute
   '/client/': typeof ClientIndexRoute
   '/guard/': typeof GuardIndexRoute
+  '/blogs/$slug': typeof PublicBlogsSlugRoute
   '/register/client': typeof PublicRegisterClientRoute
   '/register/guard': typeof PublicRegisterGuardRoute
   '/services/$slug': typeof PublicServicesSlugRoute
-  '/admin/clients': typeof AdminDashClientsRoute
-  '/admin/guards': typeof AdminDashGuardsRoute
+  '/admin/audit-logs': typeof AdminDashAuditLogsRoute
+  '/admin/complaints': typeof AdminDashComplaintsRoute
+  '/admin/content': typeof AdminDashContentRoute
+  '/admin/incidents': typeof AdminDashIncidentsRoute
+  '/admin/notifications': typeof AdminDashNotificationsRoute
   '/admin/payments': typeof AdminDashPaymentsRoute
+  '/admin/payouts': typeof AdminDashPayoutsRoute
   '/admin/reports': typeof AdminDashReportsRoute
-  '/admin/requests': typeof AdminDashRequestsRoute
-  '/admin/services': typeof AdminDashServicesRoute
+  '/admin/roles': typeof AdminDashRolesRoute
+  '/admin/settings': typeof AdminDashSettingsRoute
+  '/admin/shift-reports': typeof AdminDashShiftReportsRoute
+  '/admin/shifts': typeof AdminDashShiftsRoute
+  '/admin/shortlists': typeof AdminDashShortlistsRoute
+  '/admin/site-briefs': typeof AdminDashSiteBriefsRoute
   '/admin/super': typeof AdminDashSuperRoute
+  '/admin/team': typeof AdminDashTeamRoute
+  '/admin/verification': typeof AdminDashVerificationRoute
+  '/client/bookings/$id': typeof ClientBookingsIdRoute
+  '/client/quotes/$id': typeof ClientQuotesIdRoute
+  '/client/requests/$id': typeof ClientRequestsIdRoute
   '/client/requests/new': typeof ClientRequestsNewRoute
+  '/client/shortlist/$id': typeof ClientShortlistIdRoute
+  '/guard/incidents/new': typeof GuardIncidentsNewRoute
+  '/guard/offers/$id': typeof GuardOffersIdRoute
+  '/blogs/': typeof PublicBlogsIndexRoute
   '/services/': typeof PublicServicesIndexRoute
   '/admin/': typeof AdminDashIndexRoute
+  '/client/billing/': typeof ClientBillingIndexRoute
+  '/client/bookings/': typeof ClientBookingsIndexRoute
+  '/client/quotes/': typeof ClientQuotesIndexRoute
+  '/client/reports/': typeof ClientReportsIndexRoute
   '/client/requests/': typeof ClientRequestsIndexRoute
+  '/client/shifts/': typeof ClientShiftsIndexRoute
+  '/guard/offers/': typeof GuardOffersIndexRoute
+  '/guard/reports/': typeof GuardReportsIndexRoute
+  '/guard/shifts/': typeof GuardShiftsIndexRoute
+  '/admin/assignments/$id': typeof AdminDashAssignmentsIdRoute
+  '/admin/clients/$id': typeof AdminDashClientsIdRoute
+  '/admin/guards/$id': typeof AdminDashGuardsIdRoute
+  '/admin/guards/new': typeof AdminDashGuardsNewRoute
+  '/admin/quotes/$id': typeof AdminDashQuotesIdRoute
+  '/admin/requests/$id': typeof AdminDashRequestsIdRoute
+  '/admin/services/$id': typeof AdminDashServicesIdRoute
+  '/guard/shifts/$id/report': typeof GuardShiftsIdReportRoute
+  '/admin/assignments/': typeof AdminDashAssignmentsIndexRoute
+  '/admin/clients/': typeof AdminDashClientsIndexRoute
+  '/admin/guards/': typeof AdminDashGuardsIndexRoute
+  '/admin/quotes/': typeof AdminDashQuotesIndexRoute
+  '/admin/requests/': typeof AdminDashRequestsIndexRoute
+  '/admin/services/': typeof AdminDashServicesIndexRoute
+  '/guard/shifts/$id/': typeof GuardShiftsIdIndexRoute
 }
 export interface FileRoutesByTo {
   '/admin': typeof AdminDashIndexRoute
   '/about': typeof PublicAboutRoute
-  '/blogs': typeof PublicBlogsRoute
+  '/book-guard': typeof PublicBookGuardRoute
+  '/booking-terms': typeof PublicBookingTermsRoute
+  '/cancellation-refund': typeof PublicCancellationRefundRoute
+  '/contact': typeof PublicContactRoute
+  '/faqs': typeof PublicFaqsRoute
+  '/forgot-password': typeof PublicForgotPasswordRoute
   '/login': typeof PublicLoginRoute
+  '/privacy': typeof PublicPrivacyRoute
+  '/reset-password': typeof PublicResetPasswordRoute
+  '/terms': typeof PublicTermsRoute
   '/admin/login': typeof AdminLoginRoute
   '/client/payments': typeof ClientPaymentsRoute
   '/client/profile': typeof ClientProfileRoute
+  '/client/support': typeof ClientSupportRoute
   '/guard/assignments': typeof GuardAssignmentsRoute
+  '/guard/availability': typeof GuardAvailabilityRoute
   '/guard/earnings': typeof GuardEarningsRoute
   '/guard/kyc': typeof GuardKycRoute
+  '/guard/notifications': typeof GuardNotificationsRoute
   '/guard/profile': typeof GuardProfileRoute
+  '/guard/verification': typeof GuardVerificationRoute
   '/': typeof PublicIndexRoute
   '/client': typeof ClientIndexRoute
   '/guard': typeof GuardIndexRoute
+  '/blogs/$slug': typeof PublicBlogsSlugRoute
   '/register/client': typeof PublicRegisterClientRoute
   '/register/guard': typeof PublicRegisterGuardRoute
   '/services/$slug': typeof PublicServicesSlugRoute
-  '/admin/clients': typeof AdminDashClientsRoute
-  '/admin/guards': typeof AdminDashGuardsRoute
+  '/admin/audit-logs': typeof AdminDashAuditLogsRoute
+  '/admin/complaints': typeof AdminDashComplaintsRoute
+  '/admin/content': typeof AdminDashContentRoute
+  '/admin/incidents': typeof AdminDashIncidentsRoute
+  '/admin/notifications': typeof AdminDashNotificationsRoute
   '/admin/payments': typeof AdminDashPaymentsRoute
+  '/admin/payouts': typeof AdminDashPayoutsRoute
   '/admin/reports': typeof AdminDashReportsRoute
-  '/admin/requests': typeof AdminDashRequestsRoute
-  '/admin/services': typeof AdminDashServicesRoute
+  '/admin/roles': typeof AdminDashRolesRoute
+  '/admin/settings': typeof AdminDashSettingsRoute
+  '/admin/shift-reports': typeof AdminDashShiftReportsRoute
+  '/admin/shifts': typeof AdminDashShiftsRoute
+  '/admin/shortlists': typeof AdminDashShortlistsRoute
+  '/admin/site-briefs': typeof AdminDashSiteBriefsRoute
   '/admin/super': typeof AdminDashSuperRoute
+  '/admin/team': typeof AdminDashTeamRoute
+  '/admin/verification': typeof AdminDashVerificationRoute
+  '/client/bookings/$id': typeof ClientBookingsIdRoute
+  '/client/quotes/$id': typeof ClientQuotesIdRoute
+  '/client/requests/$id': typeof ClientRequestsIdRoute
   '/client/requests/new': typeof ClientRequestsNewRoute
+  '/client/shortlist/$id': typeof ClientShortlistIdRoute
+  '/guard/incidents/new': typeof GuardIncidentsNewRoute
+  '/guard/offers/$id': typeof GuardOffersIdRoute
+  '/blogs': typeof PublicBlogsIndexRoute
   '/services': typeof PublicServicesIndexRoute
+  '/client/billing': typeof ClientBillingIndexRoute
+  '/client/bookings': typeof ClientBookingsIndexRoute
+  '/client/quotes': typeof ClientQuotesIndexRoute
+  '/client/reports': typeof ClientReportsIndexRoute
   '/client/requests': typeof ClientRequestsIndexRoute
+  '/client/shifts': typeof ClientShiftsIndexRoute
+  '/guard/offers': typeof GuardOffersIndexRoute
+  '/guard/reports': typeof GuardReportsIndexRoute
+  '/guard/shifts': typeof GuardShiftsIndexRoute
+  '/admin/assignments/$id': typeof AdminDashAssignmentsIdRoute
+  '/admin/clients/$id': typeof AdminDashClientsIdRoute
+  '/admin/guards/$id': typeof AdminDashGuardsIdRoute
+  '/admin/guards/new': typeof AdminDashGuardsNewRoute
+  '/admin/quotes/$id': typeof AdminDashQuotesIdRoute
+  '/admin/requests/$id': typeof AdminDashRequestsIdRoute
+  '/admin/services/$id': typeof AdminDashServicesIdRoute
+  '/guard/shifts/$id/report': typeof GuardShiftsIdReportRoute
+  '/admin/assignments': typeof AdminDashAssignmentsIndexRoute
+  '/admin/clients': typeof AdminDashClientsIndexRoute
+  '/admin/guards': typeof AdminDashGuardsIndexRoute
+  '/admin/quotes': typeof AdminDashQuotesIndexRoute
+  '/admin/requests': typeof AdminDashRequestsIndexRoute
+  '/admin/services': typeof AdminDashServicesIndexRoute
+  '/guard/shifts/$id': typeof GuardShiftsIdIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -270,32 +696,85 @@ export interface FileRoutesById {
   '/guard': typeof GuardRouteRouteWithChildren
   '/admin/_dash': typeof AdminDashRouteRouteWithChildren
   '/_public/about': typeof PublicAboutRoute
-  '/_public/blogs': typeof PublicBlogsRoute
+  '/_public/book-guard': typeof PublicBookGuardRoute
+  '/_public/booking-terms': typeof PublicBookingTermsRoute
+  '/_public/cancellation-refund': typeof PublicCancellationRefundRoute
+  '/_public/contact': typeof PublicContactRoute
+  '/_public/faqs': typeof PublicFaqsRoute
+  '/_public/forgot-password': typeof PublicForgotPasswordRoute
   '/_public/login': typeof PublicLoginRoute
+  '/_public/privacy': typeof PublicPrivacyRoute
+  '/_public/reset-password': typeof PublicResetPasswordRoute
+  '/_public/terms': typeof PublicTermsRoute
   '/admin/login': typeof AdminLoginRoute
   '/client/payments': typeof ClientPaymentsRoute
   '/client/profile': typeof ClientProfileRoute
+  '/client/support': typeof ClientSupportRoute
   '/guard/assignments': typeof GuardAssignmentsRoute
+  '/guard/availability': typeof GuardAvailabilityRoute
   '/guard/earnings': typeof GuardEarningsRoute
   '/guard/kyc': typeof GuardKycRoute
+  '/guard/notifications': typeof GuardNotificationsRoute
   '/guard/profile': typeof GuardProfileRoute
+  '/guard/verification': typeof GuardVerificationRoute
   '/_public/': typeof PublicIndexRoute
   '/client/': typeof ClientIndexRoute
   '/guard/': typeof GuardIndexRoute
+  '/_public/blogs/$slug': typeof PublicBlogsSlugRoute
   '/_public/register/client': typeof PublicRegisterClientRoute
   '/_public/register/guard': typeof PublicRegisterGuardRoute
   '/_public/services/$slug': typeof PublicServicesSlugRoute
-  '/admin/_dash/clients': typeof AdminDashClientsRoute
-  '/admin/_dash/guards': typeof AdminDashGuardsRoute
+  '/admin/_dash/audit-logs': typeof AdminDashAuditLogsRoute
+  '/admin/_dash/complaints': typeof AdminDashComplaintsRoute
+  '/admin/_dash/content': typeof AdminDashContentRoute
+  '/admin/_dash/incidents': typeof AdminDashIncidentsRoute
+  '/admin/_dash/notifications': typeof AdminDashNotificationsRoute
   '/admin/_dash/payments': typeof AdminDashPaymentsRoute
+  '/admin/_dash/payouts': typeof AdminDashPayoutsRoute
   '/admin/_dash/reports': typeof AdminDashReportsRoute
-  '/admin/_dash/requests': typeof AdminDashRequestsRoute
-  '/admin/_dash/services': typeof AdminDashServicesRoute
+  '/admin/_dash/roles': typeof AdminDashRolesRoute
+  '/admin/_dash/settings': typeof AdminDashSettingsRoute
+  '/admin/_dash/shift-reports': typeof AdminDashShiftReportsRoute
+  '/admin/_dash/shifts': typeof AdminDashShiftsRoute
+  '/admin/_dash/shortlists': typeof AdminDashShortlistsRoute
+  '/admin/_dash/site-briefs': typeof AdminDashSiteBriefsRoute
   '/admin/_dash/super': typeof AdminDashSuperRoute
+  '/admin/_dash/team': typeof AdminDashTeamRoute
+  '/admin/_dash/verification': typeof AdminDashVerificationRoute
+  '/client/bookings/$id': typeof ClientBookingsIdRoute
+  '/client/quotes/$id': typeof ClientQuotesIdRoute
+  '/client/requests/$id': typeof ClientRequestsIdRoute
   '/client/requests/new': typeof ClientRequestsNewRoute
+  '/client/shortlist/$id': typeof ClientShortlistIdRoute
+  '/guard/incidents/new': typeof GuardIncidentsNewRoute
+  '/guard/offers/$id': typeof GuardOffersIdRoute
+  '/_public/blogs/': typeof PublicBlogsIndexRoute
   '/_public/services/': typeof PublicServicesIndexRoute
   '/admin/_dash/': typeof AdminDashIndexRoute
+  '/client/billing/': typeof ClientBillingIndexRoute
+  '/client/bookings/': typeof ClientBookingsIndexRoute
+  '/client/quotes/': typeof ClientQuotesIndexRoute
+  '/client/reports/': typeof ClientReportsIndexRoute
   '/client/requests/': typeof ClientRequestsIndexRoute
+  '/client/shifts/': typeof ClientShiftsIndexRoute
+  '/guard/offers/': typeof GuardOffersIndexRoute
+  '/guard/reports/': typeof GuardReportsIndexRoute
+  '/guard/shifts/': typeof GuardShiftsIndexRoute
+  '/admin/_dash/assignments/$id': typeof AdminDashAssignmentsIdRoute
+  '/admin/_dash/clients/$id': typeof AdminDashClientsIdRoute
+  '/admin/_dash/guards/$id': typeof AdminDashGuardsIdRoute
+  '/admin/_dash/guards/new': typeof AdminDashGuardsNewRoute
+  '/admin/_dash/quotes/$id': typeof AdminDashQuotesIdRoute
+  '/admin/_dash/requests/$id': typeof AdminDashRequestsIdRoute
+  '/admin/_dash/services/$id': typeof AdminDashServicesIdRoute
+  '/guard/shifts/$id/report': typeof GuardShiftsIdReportRoute
+  '/admin/_dash/assignments/': typeof AdminDashAssignmentsIndexRoute
+  '/admin/_dash/clients/': typeof AdminDashClientsIndexRoute
+  '/admin/_dash/guards/': typeof AdminDashGuardsIndexRoute
+  '/admin/_dash/quotes/': typeof AdminDashQuotesIndexRoute
+  '/admin/_dash/requests/': typeof AdminDashRequestsIndexRoute
+  '/admin/_dash/services/': typeof AdminDashServicesIndexRoute
+  '/guard/shifts/$id/': typeof GuardShiftsIdIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -305,60 +784,166 @@ export interface FileRouteTypes {
     | '/client'
     | '/guard'
     | '/about'
-    | '/blogs'
+    | '/book-guard'
+    | '/booking-terms'
+    | '/cancellation-refund'
+    | '/contact'
+    | '/faqs'
+    | '/forgot-password'
     | '/login'
+    | '/privacy'
+    | '/reset-password'
+    | '/terms'
     | '/admin/login'
     | '/client/payments'
     | '/client/profile'
+    | '/client/support'
     | '/guard/assignments'
+    | '/guard/availability'
     | '/guard/earnings'
     | '/guard/kyc'
+    | '/guard/notifications'
     | '/guard/profile'
+    | '/guard/verification'
     | '/client/'
     | '/guard/'
+    | '/blogs/$slug'
     | '/register/client'
     | '/register/guard'
     | '/services/$slug'
-    | '/admin/clients'
-    | '/admin/guards'
+    | '/admin/audit-logs'
+    | '/admin/complaints'
+    | '/admin/content'
+    | '/admin/incidents'
+    | '/admin/notifications'
     | '/admin/payments'
+    | '/admin/payouts'
     | '/admin/reports'
-    | '/admin/requests'
-    | '/admin/services'
+    | '/admin/roles'
+    | '/admin/settings'
+    | '/admin/shift-reports'
+    | '/admin/shifts'
+    | '/admin/shortlists'
+    | '/admin/site-briefs'
     | '/admin/super'
+    | '/admin/team'
+    | '/admin/verification'
+    | '/client/bookings/$id'
+    | '/client/quotes/$id'
+    | '/client/requests/$id'
     | '/client/requests/new'
+    | '/client/shortlist/$id'
+    | '/guard/incidents/new'
+    | '/guard/offers/$id'
+    | '/blogs/'
     | '/services/'
     | '/admin/'
+    | '/client/billing/'
+    | '/client/bookings/'
+    | '/client/quotes/'
+    | '/client/reports/'
     | '/client/requests/'
+    | '/client/shifts/'
+    | '/guard/offers/'
+    | '/guard/reports/'
+    | '/guard/shifts/'
+    | '/admin/assignments/$id'
+    | '/admin/clients/$id'
+    | '/admin/guards/$id'
+    | '/admin/guards/new'
+    | '/admin/quotes/$id'
+    | '/admin/requests/$id'
+    | '/admin/services/$id'
+    | '/guard/shifts/$id/report'
+    | '/admin/assignments/'
+    | '/admin/clients/'
+    | '/admin/guards/'
+    | '/admin/quotes/'
+    | '/admin/requests/'
+    | '/admin/services/'
+    | '/guard/shifts/$id/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/admin'
     | '/about'
-    | '/blogs'
+    | '/book-guard'
+    | '/booking-terms'
+    | '/cancellation-refund'
+    | '/contact'
+    | '/faqs'
+    | '/forgot-password'
     | '/login'
+    | '/privacy'
+    | '/reset-password'
+    | '/terms'
     | '/admin/login'
     | '/client/payments'
     | '/client/profile'
+    | '/client/support'
     | '/guard/assignments'
+    | '/guard/availability'
     | '/guard/earnings'
     | '/guard/kyc'
+    | '/guard/notifications'
     | '/guard/profile'
+    | '/guard/verification'
     | '/'
     | '/client'
     | '/guard'
+    | '/blogs/$slug'
     | '/register/client'
     | '/register/guard'
     | '/services/$slug'
+    | '/admin/audit-logs'
+    | '/admin/complaints'
+    | '/admin/content'
+    | '/admin/incidents'
+    | '/admin/notifications'
+    | '/admin/payments'
+    | '/admin/payouts'
+    | '/admin/reports'
+    | '/admin/roles'
+    | '/admin/settings'
+    | '/admin/shift-reports'
+    | '/admin/shifts'
+    | '/admin/shortlists'
+    | '/admin/site-briefs'
+    | '/admin/super'
+    | '/admin/team'
+    | '/admin/verification'
+    | '/client/bookings/$id'
+    | '/client/quotes/$id'
+    | '/client/requests/$id'
+    | '/client/requests/new'
+    | '/client/shortlist/$id'
+    | '/guard/incidents/new'
+    | '/guard/offers/$id'
+    | '/blogs'
+    | '/services'
+    | '/client/billing'
+    | '/client/bookings'
+    | '/client/quotes'
+    | '/client/reports'
+    | '/client/requests'
+    | '/client/shifts'
+    | '/guard/offers'
+    | '/guard/reports'
+    | '/guard/shifts'
+    | '/admin/assignments/$id'
+    | '/admin/clients/$id'
+    | '/admin/guards/$id'
+    | '/admin/guards/new'
+    | '/admin/quotes/$id'
+    | '/admin/requests/$id'
+    | '/admin/services/$id'
+    | '/guard/shifts/$id/report'
+    | '/admin/assignments'
     | '/admin/clients'
     | '/admin/guards'
-    | '/admin/payments'
-    | '/admin/reports'
+    | '/admin/quotes'
     | '/admin/requests'
     | '/admin/services'
-    | '/admin/super'
-    | '/client/requests/new'
-    | '/services'
-    | '/client/requests'
+    | '/guard/shifts/$id'
   id:
     | '__root__'
     | '/_public'
@@ -367,32 +952,85 @@ export interface FileRouteTypes {
     | '/guard'
     | '/admin/_dash'
     | '/_public/about'
-    | '/_public/blogs'
+    | '/_public/book-guard'
+    | '/_public/booking-terms'
+    | '/_public/cancellation-refund'
+    | '/_public/contact'
+    | '/_public/faqs'
+    | '/_public/forgot-password'
     | '/_public/login'
+    | '/_public/privacy'
+    | '/_public/reset-password'
+    | '/_public/terms'
     | '/admin/login'
     | '/client/payments'
     | '/client/profile'
+    | '/client/support'
     | '/guard/assignments'
+    | '/guard/availability'
     | '/guard/earnings'
     | '/guard/kyc'
+    | '/guard/notifications'
     | '/guard/profile'
+    | '/guard/verification'
     | '/_public/'
     | '/client/'
     | '/guard/'
+    | '/_public/blogs/$slug'
     | '/_public/register/client'
     | '/_public/register/guard'
     | '/_public/services/$slug'
-    | '/admin/_dash/clients'
-    | '/admin/_dash/guards'
+    | '/admin/_dash/audit-logs'
+    | '/admin/_dash/complaints'
+    | '/admin/_dash/content'
+    | '/admin/_dash/incidents'
+    | '/admin/_dash/notifications'
     | '/admin/_dash/payments'
+    | '/admin/_dash/payouts'
     | '/admin/_dash/reports'
-    | '/admin/_dash/requests'
-    | '/admin/_dash/services'
+    | '/admin/_dash/roles'
+    | '/admin/_dash/settings'
+    | '/admin/_dash/shift-reports'
+    | '/admin/_dash/shifts'
+    | '/admin/_dash/shortlists'
+    | '/admin/_dash/site-briefs'
     | '/admin/_dash/super'
+    | '/admin/_dash/team'
+    | '/admin/_dash/verification'
+    | '/client/bookings/$id'
+    | '/client/quotes/$id'
+    | '/client/requests/$id'
     | '/client/requests/new'
+    | '/client/shortlist/$id'
+    | '/guard/incidents/new'
+    | '/guard/offers/$id'
+    | '/_public/blogs/'
     | '/_public/services/'
     | '/admin/_dash/'
+    | '/client/billing/'
+    | '/client/bookings/'
+    | '/client/quotes/'
+    | '/client/reports/'
     | '/client/requests/'
+    | '/client/shifts/'
+    | '/guard/offers/'
+    | '/guard/reports/'
+    | '/guard/shifts/'
+    | '/admin/_dash/assignments/$id'
+    | '/admin/_dash/clients/$id'
+    | '/admin/_dash/guards/$id'
+    | '/admin/_dash/guards/new'
+    | '/admin/_dash/quotes/$id'
+    | '/admin/_dash/requests/$id'
+    | '/admin/_dash/services/$id'
+    | '/guard/shifts/$id/report'
+    | '/admin/_dash/assignments/'
+    | '/admin/_dash/clients/'
+    | '/admin/_dash/guards/'
+    | '/admin/_dash/quotes/'
+    | '/admin/_dash/requests/'
+    | '/admin/_dash/services/'
+    | '/guard/shifts/$id/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -446,11 +1084,46 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PublicAboutRouteImport
       parentRoute: typeof PublicRouteRoute
     }
-    '/_public/blogs': {
-      id: '/_public/blogs'
-      path: '/blogs'
-      fullPath: '/blogs'
-      preLoaderRoute: typeof PublicBlogsRouteImport
+    '/_public/book-guard': {
+      id: '/_public/book-guard'
+      path: '/book-guard'
+      fullPath: '/book-guard'
+      preLoaderRoute: typeof PublicBookGuardRouteImport
+      parentRoute: typeof PublicRouteRoute
+    }
+    '/_public/booking-terms': {
+      id: '/_public/booking-terms'
+      path: '/booking-terms'
+      fullPath: '/booking-terms'
+      preLoaderRoute: typeof PublicBookingTermsRouteImport
+      parentRoute: typeof PublicRouteRoute
+    }
+    '/_public/cancellation-refund': {
+      id: '/_public/cancellation-refund'
+      path: '/cancellation-refund'
+      fullPath: '/cancellation-refund'
+      preLoaderRoute: typeof PublicCancellationRefundRouteImport
+      parentRoute: typeof PublicRouteRoute
+    }
+    '/_public/contact': {
+      id: '/_public/contact'
+      path: '/contact'
+      fullPath: '/contact'
+      preLoaderRoute: typeof PublicContactRouteImport
+      parentRoute: typeof PublicRouteRoute
+    }
+    '/_public/faqs': {
+      id: '/_public/faqs'
+      path: '/faqs'
+      fullPath: '/faqs'
+      preLoaderRoute: typeof PublicFaqsRouteImport
+      parentRoute: typeof PublicRouteRoute
+    }
+    '/_public/forgot-password': {
+      id: '/_public/forgot-password'
+      path: '/forgot-password'
+      fullPath: '/forgot-password'
+      preLoaderRoute: typeof PublicForgotPasswordRouteImport
       parentRoute: typeof PublicRouteRoute
     }
     '/_public/login': {
@@ -458,6 +1131,27 @@ declare module '@tanstack/react-router' {
       path: '/login'
       fullPath: '/login'
       preLoaderRoute: typeof PublicLoginRouteImport
+      parentRoute: typeof PublicRouteRoute
+    }
+    '/_public/privacy': {
+      id: '/_public/privacy'
+      path: '/privacy'
+      fullPath: '/privacy'
+      preLoaderRoute: typeof PublicPrivacyRouteImport
+      parentRoute: typeof PublicRouteRoute
+    }
+    '/_public/reset-password': {
+      id: '/_public/reset-password'
+      path: '/reset-password'
+      fullPath: '/reset-password'
+      preLoaderRoute: typeof PublicResetPasswordRouteImport
+      parentRoute: typeof PublicRouteRoute
+    }
+    '/_public/terms': {
+      id: '/_public/terms'
+      path: '/terms'
+      fullPath: '/terms'
+      preLoaderRoute: typeof PublicTermsRouteImport
       parentRoute: typeof PublicRouteRoute
     }
     '/admin/_dash': {
@@ -495,6 +1189,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ClientProfileRouteImport
       parentRoute: typeof ClientRouteRoute
     }
+    '/client/support': {
+      id: '/client/support'
+      path: '/support'
+      fullPath: '/client/support'
+      preLoaderRoute: typeof ClientSupportRouteImport
+      parentRoute: typeof ClientRouteRoute
+    }
     '/guard/': {
       id: '/guard/'
       path: '/'
@@ -507,6 +1208,13 @@ declare module '@tanstack/react-router' {
       path: '/assignments'
       fullPath: '/guard/assignments'
       preLoaderRoute: typeof GuardAssignmentsRouteImport
+      parentRoute: typeof GuardRouteRoute
+    }
+    '/guard/availability': {
+      id: '/guard/availability'
+      path: '/availability'
+      fullPath: '/guard/availability'
+      preLoaderRoute: typeof GuardAvailabilityRouteImport
       parentRoute: typeof GuardRouteRoute
     }
     '/guard/earnings': {
@@ -523,12 +1231,40 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof GuardKycRouteImport
       parentRoute: typeof GuardRouteRoute
     }
+    '/guard/notifications': {
+      id: '/guard/notifications'
+      path: '/notifications'
+      fullPath: '/guard/notifications'
+      preLoaderRoute: typeof GuardNotificationsRouteImport
+      parentRoute: typeof GuardRouteRoute
+    }
     '/guard/profile': {
       id: '/guard/profile'
       path: '/profile'
       fullPath: '/guard/profile'
       preLoaderRoute: typeof GuardProfileRouteImport
       parentRoute: typeof GuardRouteRoute
+    }
+    '/guard/verification': {
+      id: '/guard/verification'
+      path: '/verification'
+      fullPath: '/guard/verification'
+      preLoaderRoute: typeof GuardVerificationRouteImport
+      parentRoute: typeof GuardRouteRoute
+    }
+    '/_public/blogs/': {
+      id: '/_public/blogs/'
+      path: '/blogs'
+      fullPath: '/blogs/'
+      preLoaderRoute: typeof PublicBlogsIndexRouteImport
+      parentRoute: typeof PublicRouteRoute
+    }
+    '/_public/blogs/$slug': {
+      id: '/_public/blogs/$slug'
+      path: '/blogs/$slug'
+      fullPath: '/blogs/$slug'
+      preLoaderRoute: typeof PublicBlogsSlugRouteImport
+      parentRoute: typeof PublicRouteRoute
     }
     '/_public/register/client': {
       id: '/_public/register/client'
@@ -565,18 +1301,39 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminDashIndexRouteImport
       parentRoute: typeof AdminDashRouteRoute
     }
-    '/admin/_dash/clients': {
-      id: '/admin/_dash/clients'
-      path: '/clients'
-      fullPath: '/admin/clients'
-      preLoaderRoute: typeof AdminDashClientsRouteImport
+    '/admin/_dash/audit-logs': {
+      id: '/admin/_dash/audit-logs'
+      path: '/audit-logs'
+      fullPath: '/admin/audit-logs'
+      preLoaderRoute: typeof AdminDashAuditLogsRouteImport
       parentRoute: typeof AdminDashRouteRoute
     }
-    '/admin/_dash/guards': {
-      id: '/admin/_dash/guards'
-      path: '/guards'
-      fullPath: '/admin/guards'
-      preLoaderRoute: typeof AdminDashGuardsRouteImport
+    '/admin/_dash/complaints': {
+      id: '/admin/_dash/complaints'
+      path: '/complaints'
+      fullPath: '/admin/complaints'
+      preLoaderRoute: typeof AdminDashComplaintsRouteImport
+      parentRoute: typeof AdminDashRouteRoute
+    }
+    '/admin/_dash/content': {
+      id: '/admin/_dash/content'
+      path: '/content'
+      fullPath: '/admin/content'
+      preLoaderRoute: typeof AdminDashContentRouteImport
+      parentRoute: typeof AdminDashRouteRoute
+    }
+    '/admin/_dash/incidents': {
+      id: '/admin/_dash/incidents'
+      path: '/incidents'
+      fullPath: '/admin/incidents'
+      preLoaderRoute: typeof AdminDashIncidentsRouteImport
+      parentRoute: typeof AdminDashRouteRoute
+    }
+    '/admin/_dash/notifications': {
+      id: '/admin/_dash/notifications'
+      path: '/notifications'
+      fullPath: '/admin/notifications'
+      preLoaderRoute: typeof AdminDashNotificationsRouteImport
       parentRoute: typeof AdminDashRouteRoute
     }
     '/admin/_dash/payments': {
@@ -586,6 +1343,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminDashPaymentsRouteImport
       parentRoute: typeof AdminDashRouteRoute
     }
+    '/admin/_dash/payouts': {
+      id: '/admin/_dash/payouts'
+      path: '/payouts'
+      fullPath: '/admin/payouts'
+      preLoaderRoute: typeof AdminDashPayoutsRouteImport
+      parentRoute: typeof AdminDashRouteRoute
+    }
     '/admin/_dash/reports': {
       id: '/admin/_dash/reports'
       path: '/reports'
@@ -593,18 +1357,46 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminDashReportsRouteImport
       parentRoute: typeof AdminDashRouteRoute
     }
-    '/admin/_dash/requests': {
-      id: '/admin/_dash/requests'
-      path: '/requests'
-      fullPath: '/admin/requests'
-      preLoaderRoute: typeof AdminDashRequestsRouteImport
+    '/admin/_dash/roles': {
+      id: '/admin/_dash/roles'
+      path: '/roles'
+      fullPath: '/admin/roles'
+      preLoaderRoute: typeof AdminDashRolesRouteImport
       parentRoute: typeof AdminDashRouteRoute
     }
-    '/admin/_dash/services': {
-      id: '/admin/_dash/services'
-      path: '/services'
-      fullPath: '/admin/services'
-      preLoaderRoute: typeof AdminDashServicesRouteImport
+    '/admin/_dash/settings': {
+      id: '/admin/_dash/settings'
+      path: '/settings'
+      fullPath: '/admin/settings'
+      preLoaderRoute: typeof AdminDashSettingsRouteImport
+      parentRoute: typeof AdminDashRouteRoute
+    }
+    '/admin/_dash/shift-reports': {
+      id: '/admin/_dash/shift-reports'
+      path: '/shift-reports'
+      fullPath: '/admin/shift-reports'
+      preLoaderRoute: typeof AdminDashShiftReportsRouteImport
+      parentRoute: typeof AdminDashRouteRoute
+    }
+    '/admin/_dash/shifts': {
+      id: '/admin/_dash/shifts'
+      path: '/shifts'
+      fullPath: '/admin/shifts'
+      preLoaderRoute: typeof AdminDashShiftsRouteImport
+      parentRoute: typeof AdminDashRouteRoute
+    }
+    '/admin/_dash/shortlists': {
+      id: '/admin/_dash/shortlists'
+      path: '/shortlists'
+      fullPath: '/admin/shortlists'
+      preLoaderRoute: typeof AdminDashShortlistsRouteImport
+      parentRoute: typeof AdminDashRouteRoute
+    }
+    '/admin/_dash/site-briefs': {
+      id: '/admin/_dash/site-briefs'
+      path: '/site-briefs'
+      fullPath: '/admin/site-briefs'
+      preLoaderRoute: typeof AdminDashSiteBriefsRouteImport
       parentRoute: typeof AdminDashRouteRoute
     }
     '/admin/_dash/super': {
@@ -614,11 +1406,74 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminDashSuperRouteImport
       parentRoute: typeof AdminDashRouteRoute
     }
+    '/admin/_dash/team': {
+      id: '/admin/_dash/team'
+      path: '/team'
+      fullPath: '/admin/team'
+      preLoaderRoute: typeof AdminDashTeamRouteImport
+      parentRoute: typeof AdminDashRouteRoute
+    }
+    '/admin/_dash/verification': {
+      id: '/admin/_dash/verification'
+      path: '/verification'
+      fullPath: '/admin/verification'
+      preLoaderRoute: typeof AdminDashVerificationRouteImport
+      parentRoute: typeof AdminDashRouteRoute
+    }
+    '/client/billing/': {
+      id: '/client/billing/'
+      path: '/billing'
+      fullPath: '/client/billing/'
+      preLoaderRoute: typeof ClientBillingIndexRouteImport
+      parentRoute: typeof ClientRouteRoute
+    }
+    '/client/bookings/': {
+      id: '/client/bookings/'
+      path: '/bookings'
+      fullPath: '/client/bookings/'
+      preLoaderRoute: typeof ClientBookingsIndexRouteImport
+      parentRoute: typeof ClientRouteRoute
+    }
+    '/client/bookings/$id': {
+      id: '/client/bookings/$id'
+      path: '/bookings/$id'
+      fullPath: '/client/bookings/$id'
+      preLoaderRoute: typeof ClientBookingsIdRouteImport
+      parentRoute: typeof ClientRouteRoute
+    }
+    '/client/quotes/': {
+      id: '/client/quotes/'
+      path: '/quotes'
+      fullPath: '/client/quotes/'
+      preLoaderRoute: typeof ClientQuotesIndexRouteImport
+      parentRoute: typeof ClientRouteRoute
+    }
+    '/client/quotes/$id': {
+      id: '/client/quotes/$id'
+      path: '/quotes/$id'
+      fullPath: '/client/quotes/$id'
+      preLoaderRoute: typeof ClientQuotesIdRouteImport
+      parentRoute: typeof ClientRouteRoute
+    }
+    '/client/reports/': {
+      id: '/client/reports/'
+      path: '/reports'
+      fullPath: '/client/reports/'
+      preLoaderRoute: typeof ClientReportsIndexRouteImport
+      parentRoute: typeof ClientRouteRoute
+    }
     '/client/requests/': {
       id: '/client/requests/'
       path: '/requests'
       fullPath: '/client/requests/'
       preLoaderRoute: typeof ClientRequestsIndexRouteImport
+      parentRoute: typeof ClientRouteRoute
+    }
+    '/client/requests/$id': {
+      id: '/client/requests/$id'
+      path: '/requests/$id'
+      fullPath: '/client/requests/$id'
+      preLoaderRoute: typeof ClientRequestsIdRouteImport
       parentRoute: typeof ClientRouteRoute
     }
     '/client/requests/new': {
@@ -628,28 +1483,202 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ClientRequestsNewRouteImport
       parentRoute: typeof ClientRouteRoute
     }
+    '/client/shifts/': {
+      id: '/client/shifts/'
+      path: '/shifts'
+      fullPath: '/client/shifts/'
+      preLoaderRoute: typeof ClientShiftsIndexRouteImport
+      parentRoute: typeof ClientRouteRoute
+    }
+    '/client/shortlist/$id': {
+      id: '/client/shortlist/$id'
+      path: '/shortlist/$id'
+      fullPath: '/client/shortlist/$id'
+      preLoaderRoute: typeof ClientShortlistIdRouteImport
+      parentRoute: typeof ClientRouteRoute
+    }
+    '/guard/incidents/new': {
+      id: '/guard/incidents/new'
+      path: '/incidents/new'
+      fullPath: '/guard/incidents/new'
+      preLoaderRoute: typeof GuardIncidentsNewRouteImport
+      parentRoute: typeof GuardRouteRoute
+    }
+    '/guard/offers/': {
+      id: '/guard/offers/'
+      path: '/offers'
+      fullPath: '/guard/offers/'
+      preLoaderRoute: typeof GuardOffersIndexRouteImport
+      parentRoute: typeof GuardRouteRoute
+    }
+    '/guard/offers/$id': {
+      id: '/guard/offers/$id'
+      path: '/offers/$id'
+      fullPath: '/guard/offers/$id'
+      preLoaderRoute: typeof GuardOffersIdRouteImport
+      parentRoute: typeof GuardRouteRoute
+    }
+    '/guard/reports/': {
+      id: '/guard/reports/'
+      path: '/reports'
+      fullPath: '/guard/reports/'
+      preLoaderRoute: typeof GuardReportsIndexRouteImport
+      parentRoute: typeof GuardRouteRoute
+    }
+    '/guard/shifts/': {
+      id: '/guard/shifts/'
+      path: '/shifts'
+      fullPath: '/guard/shifts/'
+      preLoaderRoute: typeof GuardShiftsIndexRouteImport
+      parentRoute: typeof GuardRouteRoute
+    }
+    '/admin/_dash/assignments/': {
+      id: '/admin/_dash/assignments/'
+      path: '/assignments'
+      fullPath: '/admin/assignments/'
+      preLoaderRoute: typeof AdminDashAssignmentsIndexRouteImport
+      parentRoute: typeof AdminDashRouteRoute
+    }
+    '/admin/_dash/assignments/$id': {
+      id: '/admin/_dash/assignments/$id'
+      path: '/assignments/$id'
+      fullPath: '/admin/assignments/$id'
+      preLoaderRoute: typeof AdminDashAssignmentsIdRouteImport
+      parentRoute: typeof AdminDashRouteRoute
+    }
+    '/admin/_dash/clients/': {
+      id: '/admin/_dash/clients/'
+      path: '/clients'
+      fullPath: '/admin/clients/'
+      preLoaderRoute: typeof AdminDashClientsIndexRouteImport
+      parentRoute: typeof AdminDashRouteRoute
+    }
+    '/admin/_dash/clients/$id': {
+      id: '/admin/_dash/clients/$id'
+      path: '/clients/$id'
+      fullPath: '/admin/clients/$id'
+      preLoaderRoute: typeof AdminDashClientsIdRouteImport
+      parentRoute: typeof AdminDashRouteRoute
+    }
+    '/admin/_dash/guards/': {
+      id: '/admin/_dash/guards/'
+      path: '/guards'
+      fullPath: '/admin/guards/'
+      preLoaderRoute: typeof AdminDashGuardsIndexRouteImport
+      parentRoute: typeof AdminDashRouteRoute
+    }
+    '/admin/_dash/guards/$id': {
+      id: '/admin/_dash/guards/$id'
+      path: '/guards/$id'
+      fullPath: '/admin/guards/$id'
+      preLoaderRoute: typeof AdminDashGuardsIdRouteImport
+      parentRoute: typeof AdminDashRouteRoute
+    }
+    '/admin/_dash/guards/new': {
+      id: '/admin/_dash/guards/new'
+      path: '/guards/new'
+      fullPath: '/admin/guards/new'
+      preLoaderRoute: typeof AdminDashGuardsNewRouteImport
+      parentRoute: typeof AdminDashRouteRoute
+    }
+    '/admin/_dash/quotes/': {
+      id: '/admin/_dash/quotes/'
+      path: '/quotes'
+      fullPath: '/admin/quotes/'
+      preLoaderRoute: typeof AdminDashQuotesIndexRouteImport
+      parentRoute: typeof AdminDashRouteRoute
+    }
+    '/admin/_dash/quotes/$id': {
+      id: '/admin/_dash/quotes/$id'
+      path: '/quotes/$id'
+      fullPath: '/admin/quotes/$id'
+      preLoaderRoute: typeof AdminDashQuotesIdRouteImport
+      parentRoute: typeof AdminDashRouteRoute
+    }
+    '/admin/_dash/requests/': {
+      id: '/admin/_dash/requests/'
+      path: '/requests'
+      fullPath: '/admin/requests/'
+      preLoaderRoute: typeof AdminDashRequestsIndexRouteImport
+      parentRoute: typeof AdminDashRouteRoute
+    }
+    '/admin/_dash/requests/$id': {
+      id: '/admin/_dash/requests/$id'
+      path: '/requests/$id'
+      fullPath: '/admin/requests/$id'
+      preLoaderRoute: typeof AdminDashRequestsIdRouteImport
+      parentRoute: typeof AdminDashRouteRoute
+    }
+    '/admin/_dash/services/': {
+      id: '/admin/_dash/services/'
+      path: '/services'
+      fullPath: '/admin/services/'
+      preLoaderRoute: typeof AdminDashServicesIndexRouteImport
+      parentRoute: typeof AdminDashRouteRoute
+    }
+    '/admin/_dash/services/$id': {
+      id: '/admin/_dash/services/$id'
+      path: '/services/$id'
+      fullPath: '/admin/services/$id'
+      preLoaderRoute: typeof AdminDashServicesIdRouteImport
+      parentRoute: typeof AdminDashRouteRoute
+    }
+    '/guard/shifts/$id/': {
+      id: '/guard/shifts/$id/'
+      path: '/shifts/$id'
+      fullPath: '/guard/shifts/$id/'
+      preLoaderRoute: typeof GuardShiftsIdIndexRouteImport
+      parentRoute: typeof GuardRouteRoute
+    }
+    '/guard/shifts/$id/report': {
+      id: '/guard/shifts/$id/report'
+      path: '/shifts/$id/report'
+      fullPath: '/guard/shifts/$id/report'
+      preLoaderRoute: typeof GuardShiftsIdReportRouteImport
+      parentRoute: typeof GuardRouteRoute
+    }
   }
 }
 
 interface PublicRouteRouteChildren {
   PublicAboutRoute: typeof PublicAboutRoute
-  PublicBlogsRoute: typeof PublicBlogsRoute
+  PublicBookGuardRoute: typeof PublicBookGuardRoute
+  PublicBookingTermsRoute: typeof PublicBookingTermsRoute
+  PublicCancellationRefundRoute: typeof PublicCancellationRefundRoute
+  PublicContactRoute: typeof PublicContactRoute
+  PublicFaqsRoute: typeof PublicFaqsRoute
+  PublicForgotPasswordRoute: typeof PublicForgotPasswordRoute
   PublicLoginRoute: typeof PublicLoginRoute
+  PublicPrivacyRoute: typeof PublicPrivacyRoute
+  PublicResetPasswordRoute: typeof PublicResetPasswordRoute
+  PublicTermsRoute: typeof PublicTermsRoute
   PublicIndexRoute: typeof PublicIndexRoute
+  PublicBlogsSlugRoute: typeof PublicBlogsSlugRoute
   PublicRegisterClientRoute: typeof PublicRegisterClientRoute
   PublicRegisterGuardRoute: typeof PublicRegisterGuardRoute
   PublicServicesSlugRoute: typeof PublicServicesSlugRoute
+  PublicBlogsIndexRoute: typeof PublicBlogsIndexRoute
   PublicServicesIndexRoute: typeof PublicServicesIndexRoute
 }
 
 const PublicRouteRouteChildren: PublicRouteRouteChildren = {
   PublicAboutRoute: PublicAboutRoute,
-  PublicBlogsRoute: PublicBlogsRoute,
+  PublicBookGuardRoute: PublicBookGuardRoute,
+  PublicBookingTermsRoute: PublicBookingTermsRoute,
+  PublicCancellationRefundRoute: PublicCancellationRefundRoute,
+  PublicContactRoute: PublicContactRoute,
+  PublicFaqsRoute: PublicFaqsRoute,
+  PublicForgotPasswordRoute: PublicForgotPasswordRoute,
   PublicLoginRoute: PublicLoginRoute,
+  PublicPrivacyRoute: PublicPrivacyRoute,
+  PublicResetPasswordRoute: PublicResetPasswordRoute,
+  PublicTermsRoute: PublicTermsRoute,
   PublicIndexRoute: PublicIndexRoute,
+  PublicBlogsSlugRoute: PublicBlogsSlugRoute,
   PublicRegisterClientRoute: PublicRegisterClientRoute,
   PublicRegisterGuardRoute: PublicRegisterGuardRoute,
   PublicServicesSlugRoute: PublicServicesSlugRoute,
+  PublicBlogsIndexRoute: PublicBlogsIndexRoute,
   PublicServicesIndexRoute: PublicServicesIndexRoute,
 }
 
@@ -658,25 +1687,71 @@ const PublicRouteRouteWithChildren = PublicRouteRoute._addFileChildren(
 )
 
 interface AdminDashRouteRouteChildren {
-  AdminDashClientsRoute: typeof AdminDashClientsRoute
-  AdminDashGuardsRoute: typeof AdminDashGuardsRoute
+  AdminDashAuditLogsRoute: typeof AdminDashAuditLogsRoute
+  AdminDashComplaintsRoute: typeof AdminDashComplaintsRoute
+  AdminDashContentRoute: typeof AdminDashContentRoute
+  AdminDashIncidentsRoute: typeof AdminDashIncidentsRoute
+  AdminDashNotificationsRoute: typeof AdminDashNotificationsRoute
   AdminDashPaymentsRoute: typeof AdminDashPaymentsRoute
+  AdminDashPayoutsRoute: typeof AdminDashPayoutsRoute
   AdminDashReportsRoute: typeof AdminDashReportsRoute
-  AdminDashRequestsRoute: typeof AdminDashRequestsRoute
-  AdminDashServicesRoute: typeof AdminDashServicesRoute
+  AdminDashRolesRoute: typeof AdminDashRolesRoute
+  AdminDashSettingsRoute: typeof AdminDashSettingsRoute
+  AdminDashShiftReportsRoute: typeof AdminDashShiftReportsRoute
+  AdminDashShiftsRoute: typeof AdminDashShiftsRoute
+  AdminDashShortlistsRoute: typeof AdminDashShortlistsRoute
+  AdminDashSiteBriefsRoute: typeof AdminDashSiteBriefsRoute
   AdminDashSuperRoute: typeof AdminDashSuperRoute
+  AdminDashTeamRoute: typeof AdminDashTeamRoute
+  AdminDashVerificationRoute: typeof AdminDashVerificationRoute
   AdminDashIndexRoute: typeof AdminDashIndexRoute
+  AdminDashAssignmentsIdRoute: typeof AdminDashAssignmentsIdRoute
+  AdminDashClientsIdRoute: typeof AdminDashClientsIdRoute
+  AdminDashGuardsIdRoute: typeof AdminDashGuardsIdRoute
+  AdminDashGuardsNewRoute: typeof AdminDashGuardsNewRoute
+  AdminDashQuotesIdRoute: typeof AdminDashQuotesIdRoute
+  AdminDashRequestsIdRoute: typeof AdminDashRequestsIdRoute
+  AdminDashServicesIdRoute: typeof AdminDashServicesIdRoute
+  AdminDashAssignmentsIndexRoute: typeof AdminDashAssignmentsIndexRoute
+  AdminDashClientsIndexRoute: typeof AdminDashClientsIndexRoute
+  AdminDashGuardsIndexRoute: typeof AdminDashGuardsIndexRoute
+  AdminDashQuotesIndexRoute: typeof AdminDashQuotesIndexRoute
+  AdminDashRequestsIndexRoute: typeof AdminDashRequestsIndexRoute
+  AdminDashServicesIndexRoute: typeof AdminDashServicesIndexRoute
 }
 
 const AdminDashRouteRouteChildren: AdminDashRouteRouteChildren = {
-  AdminDashClientsRoute: AdminDashClientsRoute,
-  AdminDashGuardsRoute: AdminDashGuardsRoute,
+  AdminDashAuditLogsRoute: AdminDashAuditLogsRoute,
+  AdminDashComplaintsRoute: AdminDashComplaintsRoute,
+  AdminDashContentRoute: AdminDashContentRoute,
+  AdminDashIncidentsRoute: AdminDashIncidentsRoute,
+  AdminDashNotificationsRoute: AdminDashNotificationsRoute,
   AdminDashPaymentsRoute: AdminDashPaymentsRoute,
+  AdminDashPayoutsRoute: AdminDashPayoutsRoute,
   AdminDashReportsRoute: AdminDashReportsRoute,
-  AdminDashRequestsRoute: AdminDashRequestsRoute,
-  AdminDashServicesRoute: AdminDashServicesRoute,
+  AdminDashRolesRoute: AdminDashRolesRoute,
+  AdminDashSettingsRoute: AdminDashSettingsRoute,
+  AdminDashShiftReportsRoute: AdminDashShiftReportsRoute,
+  AdminDashShiftsRoute: AdminDashShiftsRoute,
+  AdminDashShortlistsRoute: AdminDashShortlistsRoute,
+  AdminDashSiteBriefsRoute: AdminDashSiteBriefsRoute,
   AdminDashSuperRoute: AdminDashSuperRoute,
+  AdminDashTeamRoute: AdminDashTeamRoute,
+  AdminDashVerificationRoute: AdminDashVerificationRoute,
   AdminDashIndexRoute: AdminDashIndexRoute,
+  AdminDashAssignmentsIdRoute: AdminDashAssignmentsIdRoute,
+  AdminDashClientsIdRoute: AdminDashClientsIdRoute,
+  AdminDashGuardsIdRoute: AdminDashGuardsIdRoute,
+  AdminDashGuardsNewRoute: AdminDashGuardsNewRoute,
+  AdminDashQuotesIdRoute: AdminDashQuotesIdRoute,
+  AdminDashRequestsIdRoute: AdminDashRequestsIdRoute,
+  AdminDashServicesIdRoute: AdminDashServicesIdRoute,
+  AdminDashAssignmentsIndexRoute: AdminDashAssignmentsIndexRoute,
+  AdminDashClientsIndexRoute: AdminDashClientsIndexRoute,
+  AdminDashGuardsIndexRoute: AdminDashGuardsIndexRoute,
+  AdminDashQuotesIndexRoute: AdminDashQuotesIndexRoute,
+  AdminDashRequestsIndexRoute: AdminDashRequestsIndexRoute,
+  AdminDashServicesIndexRoute: AdminDashServicesIndexRoute,
 }
 
 const AdminDashRouteRouteWithChildren = AdminDashRouteRoute._addFileChildren(
@@ -700,17 +1775,37 @@ const AdminRouteRouteWithChildren = AdminRouteRoute._addFileChildren(
 interface ClientRouteRouteChildren {
   ClientPaymentsRoute: typeof ClientPaymentsRoute
   ClientProfileRoute: typeof ClientProfileRoute
+  ClientSupportRoute: typeof ClientSupportRoute
   ClientIndexRoute: typeof ClientIndexRoute
+  ClientBookingsIdRoute: typeof ClientBookingsIdRoute
+  ClientQuotesIdRoute: typeof ClientQuotesIdRoute
+  ClientRequestsIdRoute: typeof ClientRequestsIdRoute
   ClientRequestsNewRoute: typeof ClientRequestsNewRoute
+  ClientShortlistIdRoute: typeof ClientShortlistIdRoute
+  ClientBillingIndexRoute: typeof ClientBillingIndexRoute
+  ClientBookingsIndexRoute: typeof ClientBookingsIndexRoute
+  ClientQuotesIndexRoute: typeof ClientQuotesIndexRoute
+  ClientReportsIndexRoute: typeof ClientReportsIndexRoute
   ClientRequestsIndexRoute: typeof ClientRequestsIndexRoute
+  ClientShiftsIndexRoute: typeof ClientShiftsIndexRoute
 }
 
 const ClientRouteRouteChildren: ClientRouteRouteChildren = {
   ClientPaymentsRoute: ClientPaymentsRoute,
   ClientProfileRoute: ClientProfileRoute,
+  ClientSupportRoute: ClientSupportRoute,
   ClientIndexRoute: ClientIndexRoute,
+  ClientBookingsIdRoute: ClientBookingsIdRoute,
+  ClientQuotesIdRoute: ClientQuotesIdRoute,
+  ClientRequestsIdRoute: ClientRequestsIdRoute,
   ClientRequestsNewRoute: ClientRequestsNewRoute,
+  ClientShortlistIdRoute: ClientShortlistIdRoute,
+  ClientBillingIndexRoute: ClientBillingIndexRoute,
+  ClientBookingsIndexRoute: ClientBookingsIndexRoute,
+  ClientQuotesIndexRoute: ClientQuotesIndexRoute,
+  ClientReportsIndexRoute: ClientReportsIndexRoute,
   ClientRequestsIndexRoute: ClientRequestsIndexRoute,
+  ClientShiftsIndexRoute: ClientShiftsIndexRoute,
 }
 
 const ClientRouteRouteWithChildren = ClientRouteRoute._addFileChildren(
@@ -719,18 +1814,38 @@ const ClientRouteRouteWithChildren = ClientRouteRoute._addFileChildren(
 
 interface GuardRouteRouteChildren {
   GuardAssignmentsRoute: typeof GuardAssignmentsRoute
+  GuardAvailabilityRoute: typeof GuardAvailabilityRoute
   GuardEarningsRoute: typeof GuardEarningsRoute
   GuardKycRoute: typeof GuardKycRoute
+  GuardNotificationsRoute: typeof GuardNotificationsRoute
   GuardProfileRoute: typeof GuardProfileRoute
+  GuardVerificationRoute: typeof GuardVerificationRoute
   GuardIndexRoute: typeof GuardIndexRoute
+  GuardIncidentsNewRoute: typeof GuardIncidentsNewRoute
+  GuardOffersIdRoute: typeof GuardOffersIdRoute
+  GuardOffersIndexRoute: typeof GuardOffersIndexRoute
+  GuardReportsIndexRoute: typeof GuardReportsIndexRoute
+  GuardShiftsIndexRoute: typeof GuardShiftsIndexRoute
+  GuardShiftsIdReportRoute: typeof GuardShiftsIdReportRoute
+  GuardShiftsIdIndexRoute: typeof GuardShiftsIdIndexRoute
 }
 
 const GuardRouteRouteChildren: GuardRouteRouteChildren = {
   GuardAssignmentsRoute: GuardAssignmentsRoute,
+  GuardAvailabilityRoute: GuardAvailabilityRoute,
   GuardEarningsRoute: GuardEarningsRoute,
   GuardKycRoute: GuardKycRoute,
+  GuardNotificationsRoute: GuardNotificationsRoute,
   GuardProfileRoute: GuardProfileRoute,
+  GuardVerificationRoute: GuardVerificationRoute,
   GuardIndexRoute: GuardIndexRoute,
+  GuardIncidentsNewRoute: GuardIncidentsNewRoute,
+  GuardOffersIdRoute: GuardOffersIdRoute,
+  GuardOffersIndexRoute: GuardOffersIndexRoute,
+  GuardReportsIndexRoute: GuardReportsIndexRoute,
+  GuardShiftsIndexRoute: GuardShiftsIndexRoute,
+  GuardShiftsIdReportRoute: GuardShiftsIdReportRoute,
+  GuardShiftsIdIndexRoute: GuardShiftsIdIndexRoute,
 }
 
 const GuardRouteRouteWithChildren = GuardRouteRoute._addFileChildren(

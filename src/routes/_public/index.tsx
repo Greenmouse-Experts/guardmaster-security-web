@@ -15,9 +15,17 @@ function Home() {
                 <li key={s.slug}>○ {s.name}</li>
               ))}
             </ul>
-            <Link to="/register/client" className="mt-8 inline-block rounded-lg bg-black px-6 py-3 font-semibold text-white">
-              Request A Security Guard Service
-            </Link>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Link to="/book-guard" className="inline-block rounded-lg bg-black px-6 py-3 font-semibold text-white">
+                Request A Security Guard Service
+              </Link>
+              <Link to="/services" className="inline-block rounded-lg border border-black px-6 py-3 font-semibold">
+                Browse Services
+              </Link>
+            </div>
+            <p className="mt-3 text-sm text-neutral-600">
+              Every request is reviewed and quoted by Guardmaster before a guard is assigned — no instant bookings.
+            </p>
             <p className="mt-4 text-sm">{site.licence}</p>
           </div>
           <img
@@ -31,7 +39,7 @@ function Home() {
       <section className="mx-auto max-w-7xl px-4 py-16">
         <h2 className="text-2xl font-bold">How it works</h2>
         <ol className="mt-6 grid gap-6 md:grid-cols-4">
-          {['Register and choose a service', 'Our team reviews and approves your request', 'A vetted guard is assigned or dispatched', 'Track the assignment to completion'].map((t, i) => (
+          {['Register and submit a service request', 'Guardmaster reviews your request and sends a quote', 'You approve the quote; Guardmaster completes the final assignment', 'Track your booking and released shift reports'].map((t, i) => (
             <li key={t} className="rounded-lg border p-5">
               <span className="text-3xl font-bold text-neutral-500">{i + 1}</span>
               <p className="mt-2 font-medium">{t}</p>
