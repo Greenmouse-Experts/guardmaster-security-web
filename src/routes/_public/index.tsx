@@ -277,14 +277,20 @@ const partners = [
   "The Security Institute",
 ];
 
-function ImagePlaceholder({ label = "Image coming soon" }: { label?: string }) {
+function ImagePlaceholder({
+  label = "Image coming soon",
+  src,
+}: {
+  label?: string;
+  src?: string;
+}) {
   return (
-    <div
-      role="img"
-      aria-label={label}
-      className="flex min-h-72 items-center justify-center bg-neutral-200 lg:min-h-full"
-    >
-      <span className="text-sm font-medium text-neutral-500">{label}</span>
+    <div role="img" aria-label={label} className="">
+      {src ? (
+        <img src={src} className="size-full object-contain"></img>
+      ) : (
+        <span className="size-full grid place-items-center">{label}</span>
+      )}
     </div>
   );
 }
@@ -563,7 +569,10 @@ function Home() {
               </Link>
             </div>
           </div>
-          <ImagePlaceholder label="Security guards image coming soon" />
+          <ImagePlaceholder
+            src="/images/home/match.png"
+            label="Security guards image coming soon"
+          />
         </div>
       </section>
 
