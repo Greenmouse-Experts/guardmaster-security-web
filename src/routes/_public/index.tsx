@@ -20,9 +20,11 @@ function Home() {
             </Link>
             <p className="mt-4 text-sm">{site.licence}</p>
           </div>
-          <div className="flex min-h-64 items-center justify-center rounded-lg bg-neutral-300 text-neutral-600">
-            Hero image (to be supplied)
-          </div>
+          <img
+            src="/images/marketing/banner-professional-security.jpeg"
+            alt="Guardmaster Securityhaus guards in a modern lobby"
+            className="w-full self-center rounded-lg object-contain"
+          />
         </div>
       </section>
 
@@ -31,7 +33,7 @@ function Home() {
         <ol className="mt-6 grid gap-6 md:grid-cols-4">
           {['Register and choose a service', 'Our team reviews and approves your request', 'A vetted guard is assigned or dispatched', 'Track the assignment to completion'].map((t, i) => (
             <li key={t} className="rounded-lg border p-5">
-              <span className="text-3xl font-bold text-neutral-300">{i + 1}</span>
+              <span className="text-3xl font-bold text-neutral-500">{i + 1}</span>
               <p className="mt-2 font-medium">{t}</p>
             </li>
           ))}
