@@ -5,7 +5,6 @@ import {
   ArrowRight,
   Award,
   CalendarDays,
-  Check,
   ClipboardCheck,
   ClipboardList,
   Eye,
@@ -397,13 +396,11 @@ function SlideLayout({
             style={{ gridTemplateRows: `repeat(${rows}, minmax(0, auto))` }}
           >
             {bullets.map((item) => (
-              <li key={item} className="flex items-center gap-2">
+              <li key={item} className="flex items-center gap-2.5">
                 <span
-                  className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-white text-black"
+                  className="h-2 w-2 shrink-0 bg-white"
                   aria-hidden="true"
-                >
-                  <Check className="h-3 w-3" strokeWidth={3.5} />
-                </span>
+                />
                 <span>{item}</span>
               </li>
             ))}
