@@ -481,7 +481,6 @@ function Home() {
                   to: "/services",
                   label: "Explore Our Security Services",
                 }}
-                note="From mobile patrols and concierge services to event, corporate and residential security, Guardmaster helps you define the right coverage for your site, schedule and security requirements."
               />
             </CarouselItem>
 

@@ -67,7 +67,7 @@ export function SiteHeader() {
         <Link
           to="/"
           aria-label={`${site.name} — home`}
-          className="flex shrink-0 items-center gap-3"
+          className="flex shrink-0 items-center gap-3 "
         >
           <img
             src="/images/logos/logo-mark.png"
