@@ -1,5 +1,6 @@
-import type { ReactNode } from 'react'
-import { Link, Outlet, useNavigate, type LinkProps } from '@tanstack/react-router'
+import { useEffect, useState, type ReactNode } from 'react'
+import { Link, Outlet, useLocation, useNavigate, type LinkProps } from '@tanstack/react-router'
+import { Menu, X } from 'lucide-react'
 import { logout } from '#/api/auth/api'
 import { endSession, useAuthStore } from '#/stores/auth'
 import { site } from '#/lib/site'
@@ -7,54 +8,125 @@ import { site } from '#/lib/site'
 export interface NavItem {
   label: string
   to: LinkProps['to']
-  /** Optional granular permission (spec §2.2). Hidden only when the signed-in
-   *  user carries a permissions list that does not include it. Hiding a menu
-   *  item is never the access control — the backend enforces permissions. */
-  permission?: string
+  /** Granular permission(s) — backend codes e.g. `requests.manage`.
+   *  Hidden only when the signed-in user carries a permissions list that
+   *  includes none of them. Hiding a menu item is never access control —
+   *  the backend enforces permissions. */
+  permission?: string | string[]
+}
+
+function hasPermission(permissions: string[] | undefined, required: NavItem['permission']): boolean {
+  if (!permissions) return true
+  if (!required) return true
+  if (permissions.includes('*')) return true
+  const list = Array.isArray(required) ? required : [required]
+  return list.some((p) => permissions.includes(p))
 }
 
 export function DashboardShell({ title, nav }: { title: string; nav: NavItem[] }) {
   const user = useAuthStore((s) => s.user)
   const permissions = user?.permissions
-  const visibleNav = permissions
-    ? nav.filter((n) => !n.permission || permissions.includes('*') || permissions.includes(n.permission))
-    : nav
+  const visibleNav = nav.filter((n) => hasPermission(permissions, n.permission))
   const navigate = useNavigate()
+  const location = useLocation()
+  const [mobileOpen, setMobileOpen] = useState(false)
+
+  useEffect(() => {
+    setMobileOpen(false)
+  }, [location.pathname])
+
+  function onSignOut() {
+    void logout().catch(() => undefined)
+    endSession()
+    navigate({ to: '/' })
+  }
+
+  function navList(onNavigate?: () => void) {
+    return (
+      <nav className="flex flex-col gap-1" aria-label={title}>
+        {visibleNav.map((n) => (
+          <Link
+            key={n.label}
+            to={n.to}
+            onClick={onNavigate}
+            activeOptions={{ exact: true }}
+            className="rounded px-3 py-2 text-sm whitespace-nowrap hover:bg-white/10"
+            activeProps={{ className: 'bg-white/20 font-semibold' }}
+          >
+            {n.label}
+          </Link>
+        ))}
+      </nav>
+    )
+  }
+
   return (
-    <div className="flex min-h-screen flex-col md:flex-row">
-      <aside className="border-b bg-black p-4 text-white md:flex md:w-64 md:shrink-0 md:flex-col md:border-b-0">
+    <div className="flex min-h-screen">
+      {/* Desktop sidebar */}
+      <aside className="sticky top-0 hidden h-screen w-64 shrink-0 flex-col overflow-y-auto bg-black p-4 text-white md:flex">
         <p className="text-sm font-bold uppercase">{site.name}</p>
         <p className="mb-4 text-xs text-white/60">{title}</p>
-        <nav className="flex gap-2 overflow-x-auto md:max-h-[calc(100vh-10rem)] md:flex-col md:overflow-x-visible md:overflow-y-auto">
-          {visibleNav.map((n) => (
-            <Link
-              key={n.label}
-              to={n.to}
-              activeOptions={{ exact: true }}
-              className="rounded px-3 py-2 text-sm whitespace-nowrap hover:bg-white/10"
-              activeProps={{ className: 'bg-white/20 font-semibold' }}
-            >
-              {n.label}
-            </Link>
-          ))}
-        </nav>
-      </aside>
-      <div className="flex-1 bg-neutral-50">
-        <div className="flex items-center justify-between border-b bg-white px-6 py-3 text-sm">
-          <span>{user?.email ?? 'Signed in'}</span>
-          <button
-            className="underline"
-            onClick={() => {
-              // Revoke the server session best-effort, but always clear locally and leave.
-              void logout().catch(() => undefined)
-              endSession()
-              navigate({ to: '/' })
-            }}
-          >
+        {navList()}
+        <div className="mt-auto border-t border-white/15 pt-3 text-sm">
+          <p className="truncate px-3 text-white/70">{user?.email ?? 'Signed in'}</p>
+          <button className="w-full rounded px-3 py-2 text-left hover:bg-white/10" onClick={onSignOut}>
             Sign out
           </button>
         </div>
-        <div className="p-6">
+      </aside>
+
+      {/* Mobile drawer */}
+      {mobileOpen && (
+        <div className="fixed inset-0 z-50 md:hidden" role="dialog" aria-modal="true" aria-label={`${title} navigation`}>
+          <button
+            aria-label="Close navigation"
+            className="absolute inset-0 h-full w-full cursor-default bg-black/60"
+            onClick={() => setMobileOpen(false)}
+          />
+          <aside className="absolute inset-y-0 left-0 flex w-72 max-w-[85vw] flex-col overflow-y-auto bg-black p-4 text-white shadow-xl">
+            <div className="mb-4 flex items-start justify-between gap-2">
+              <div>
+                <p className="text-sm font-bold uppercase">{site.name}</p>
+                <p className="text-xs text-white/60">{title}</p>
+              </div>
+              <button aria-label="Close navigation" className="rounded p-1 hover:bg-white/10" onClick={() => setMobileOpen(false)}>
+                <X className="h-5 w-5" />
+              </button>
+            </div>
+            {navList(() => setMobileOpen(false))}
+            <div className="mt-auto border-t border-white/15 pt-3 text-sm">
+              <p className="truncate px-3 text-white/70">{user?.email ?? 'Signed in'}</p>
+              <button className="w-full rounded px-3 py-2 text-left hover:bg-white/10" onClick={onSignOut}>
+                Sign out
+              </button>
+            </div>
+          </aside>
+        </div>
+      )}
+
+      <div className="min-w-0 flex-1 bg-neutral-50">
+        {/* Mobile top bar: hamburger + title (sidebar itself is the drawer) */}
+        <div className="sticky top-0 z-30 flex items-center gap-3 border-b bg-black px-4 py-3 text-white md:hidden">
+          <button
+            aria-label="Open navigation"
+            aria-expanded={mobileOpen}
+            className="rounded p-1 hover:bg-white/10"
+            onClick={() => setMobileOpen(true)}
+          >
+            <Menu className="h-6 w-6" />
+          </button>
+          <div className="min-w-0">
+            <p className="truncate text-sm font-bold uppercase">{site.name}</p>
+            <p className="truncate text-xs text-white/60">{title}</p>
+          </div>
+        </div>
+        <div className="hidden items-center justify-between border-b bg-white px-6 py-3 text-sm md:flex">
+          <span>{user?.email ?? 'Signed in'}</span>
+          <button className="underline" onClick={onSignOut}>
+            Sign out
+          </button>
+        </div>
+        <div className="p-4 sm:p-6">
           <Outlet />
         </div>
       </div>

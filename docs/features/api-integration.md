@@ -1,6 +1,6 @@
 # API Integration (Axios + TanStack Query)
 
-- **Status:** Done (foundation + auth/public wiring; portal/admin hooks ready, pages not yet wired)
+- **Status:** Done (foundation + auth/public/admin wiring; client/guard portal pages still scaffolds)
 - **Completed:** 2026-12-21
 - **Scope:** Frontend
 - **Tracker:** [Implementation Status](../implementation/status.md)
@@ -42,7 +42,7 @@ REST integration follows `src/api/<domain>/` (types/keys/api/hooks) with a share
 
 ## Limitations & follow-ups
 
-- Portal/admin pages still render scaffolds; wiring them to the ready hooks (with `validateSearch` URL params) is the next pass.
+- Admin workspace is wired to the live API (dashboard KPIs, requests review/quote/shortlist chain, guards/clients verification, services CMS, assignments/shift ops, briefs, reports/incidents review, finance, tickets, content, staff/RBAC, settings, audit logs) with a mobile sidebar drawer; client/guard portal pages still render scaffolds (hooks ready).
 - Auto-refresh on 401 is not implemented (interceptor only clears the session); wire `refreshSession()` once the first 401 UX is decided.
 - Presign response field names and per-domain admin list shapes are assumed consistent with probed endpoints; tighten when first used live. `site-info` inner objects (contact/leadership/QR) are null today.
 - Guard/admin role strings are normalized defensively; only `INDIVIDUAL_CLIENT` was probed live.
