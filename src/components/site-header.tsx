@@ -8,8 +8,8 @@ export function SiteHeader() {
   return (
     <header className="sticky top-0 z-40 border-b bg-white/95 backdrop-blur">
       <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3">
-        <Link to="/" className="text-lg font-bold tracking-wide uppercase">
-          {site.name}
+        <Link to="/" aria-label={site.name}>
+          <img src="/images/logos/logo-horizontal.png" alt={site.name} className="h-10 w-auto" />
         </Link>
         <nav className="hidden items-center gap-6 text-sm lg:flex">
           {publicNav.map((i) => (
