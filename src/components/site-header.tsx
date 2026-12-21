@@ -112,7 +112,7 @@ export function SiteHeader() {
           <Link
             key={i.to}
             to={i.to}
-            className="text-sm font-bold whitespace-nowrap hover:underline hover:underline-offset-4"
+            className="text-sm  whitespace-nowrap hover:underline hover:underline-offset-4"
             activeProps={{
               className: "font-semibold underline underline-offset-4",
             }}

@@ -350,20 +350,21 @@ function WhyCard({ item }: { item: Step }) {
 function SlideLayout({
   image,
   imageClassName,
-  eyebrow,
   heading,
+  headingAs: Heading = "h2",
   bullets,
   primary,
   note,
 }: {
   image: string;
   imageClassName: string;
-  eyebrow: string;
-  heading?: React.ReactNode;
+  heading: string;
+  headingAs?: "h1" | "h2";
   bullets: string[];
   primary: { to: string; label: string };
   note?: string;
 }) {
+  const rows = Math.ceil(bullets.length / 2);
   return (
     <div className="relative flex min-h-[540px] items-center overflow-hidden bg-neutral-100 md:min-h-[600px]">
       <img
@@ -372,36 +373,37 @@ function SlideLayout({
         aria-hidden="true"
         className={`pointer-events-none absolute inset-0 h-full w-full object-cover ${imageClassName}`}
       />
+      {/* Light angled panel behind the text */}
       <div
-        className="absolute inset-0 bg-black/25 bg-gradient-to-r from-black/75 via-black/45 to-black/10"
+        className="absolute inset-y-0 left-0 w-full bg-[#faf6ef]/95 md:w-[46%] md:bg-[#faf6ef] md:[clip-path:polygon(0_0,100%_0,88%_100%,0_100%)] lg:w-[44%]"
         aria-hidden="true"
       />
       <div className="relative z-10 mx-auto w-full max-w-7xl px-4 py-16 pb-24 md:py-20 md:pb-24">
-        <div className="max-w-lg p-6 md:max-w-xl md:p-0">
-          <p className="text-xs font-semibold uppercase tracking-wider text-white/85">
-            {eyebrow}
-          </p>
-          {heading}
-          <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm text-white">
+        <div className="max-w-md text-neutral-900 md:max-w-[34%]">
+          <Heading className="text-3xl font-bold leading-tight md:text-4xl">
+            {heading}
+          </Heading>
+          <ul
+            className="mt-8 grid grid-flow-col gap-x-6 gap-y-3 text-sm"
+            style={{ gridTemplateRows: `repeat(${rows}, minmax(0, auto))` }}
+          >
             {bullets.map((item) => (
-              <li key={item} className="flex items-center gap-2 whitespace-nowrap">
+              <li key={item} className="flex items-center gap-2">
                 <span
-                  className="h-1.5 w-1.5 shrink-0 rounded-full bg-white"
+                  className="h-3 w-3 shrink-0 rounded-full border border-neutral-900"
                   aria-hidden="true"
                 />
                 <span>{item}</span>
               </li>
             ))}
           </ul>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <Link
-              to={primary.to as never}
-              className="inline-block rounded-full bg-white px-6 py-3 font-semibold text-black transition hover:bg-neutral-200"
-            >
-              {primary.label}
-            </Link>
-          </div>
-          {note && <p className="mt-4 text-sm text-white/85">{note}</p>}
+          <Link
+            to={primary.to as never}
+            className="mt-8 inline-block rounded-full bg-black px-8 py-3 font-semibold text-white transition hover:bg-neutral-800"
+          >
+            {primary.label}
+          </Link>
+          {note && <p className="mt-5 text-sm text-neutral-800">{note}</p>}
         </div>
       </div>
     </div>
@@ -457,14 +459,14 @@ function Home() {
               <SlideLayout
                 image="/images/home/slide_1.png"
                 imageClassName="object-[72%_top] md:object-right-top"
-                eyebrow={site.licence}
-                heading={<h1 className="sr-only">{site.tagline}</h1>}
+                headingAs="h1"
+                heading={site.tagline}
                 bullets={serviceNames}
                 primary={{
                   to: "/book-guard",
                   label: "Request A Security Guard Service",
                 }}
-                note="Every request is reviewed and quoted by Guardmaster before a guard is assigned — no instant bookings."
+                note={site.licence}
               />
             </CarouselItem>
 
@@ -473,7 +475,7 @@ function Home() {
               <SlideLayout
                 image="/images/home/slide_2.png"
                 imageClassName="object-[72%_top] md:object-[70%_20%]"
-                eyebrow="Security Services" 
+                heading="Security Coverage Planned Around Your Needs"
                 bullets={slideTwoHighlights}
                 primary={{
                   to: "/services",
@@ -488,7 +490,7 @@ function Home() {
               <SlideLayout
                 image="/images/home/slide_3.png"
                 imageClassName="object-[70%_top] md:object-[72%_15%]"
-                eyebrow="Quick. Reliable. Professional." 
+                heading="Find &amp; Book Trusted Security Personnel"
                 bullets={slideThreeFeatures}
                 primary={{
                   to: "/book-guard",
@@ -501,7 +503,7 @@ function Home() {
 
           {/* Controls */}
           <div className="pointer-events-none absolute inset-x-0 bottom-6 z-20">
-            <div className="mx-auto flex max-w-7xl items-center justify-between px-4">
+            <div className="mx-auto flex max-w-7xl items-center justify-end gap-6 px-4">
               <div
                 className="pointer-events-auto flex items-center gap-2"
                 role="tablist"
