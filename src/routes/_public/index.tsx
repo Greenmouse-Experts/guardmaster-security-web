@@ -398,11 +398,12 @@ function SlideLayout({
           >
             {bullets.map((item) => (
               <li key={item} className="flex items-center gap-2">
-                <Check
-                  className="h-4 w-4 shrink-0 text-white"
-                  strokeWidth={3}
+                <span
+                  className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-white text-black"
                   aria-hidden="true"
-                />
+                >
+                  <Check className="h-3 w-3" strokeWidth={3.5} />
+                </span>
                 <span>{item}</span>
               </li>
             ))}
