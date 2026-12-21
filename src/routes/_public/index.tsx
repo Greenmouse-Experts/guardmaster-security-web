@@ -1,7 +1,21 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, createFileRoute } from '@tanstack/react-router'
 import Autoplay from 'embla-carousel-autoplay'
-import { CheckCircle2 } from 'lucide-react'
+import {
+  ArrowRight,
+  Award,
+  CalendarDays,
+  CheckCircle2,
+  ClipboardCheck,
+  ClipboardList,
+  FileText,
+  IdCard,
+  Mail,
+  MapPin,
+  ShieldCheck,
+  User,
+} from 'lucide-react'
+import type { LucideIcon } from 'lucide-react'
 import {
   Carousel,
   CarouselContent,
@@ -12,6 +26,7 @@ import {
 } from '#/components/ui/carousel'
 import { usePublicServices } from '#/api/public/hooks'
 import { services, site } from '#/lib/site'
+import { Button } from '#/components/ui/button'
 
 export const Route = createFileRoute('/_public/')({ component: Home })
 
@@ -31,6 +46,131 @@ const slideThreeFeatures = [
 ]
 
 const SLIDE_COUNT = 3
+
+type Step = { icon: LucideIcon; title: string; description: string }
+
+const clientSteps: Step[] = [
+  {
+    icon: User,
+    title: 'Create Your Client Account',
+    description: 'Enter your contact and organization details.',
+  },
+  {
+    icon: CalendarDays,
+    title: 'Request Security Coverage',
+    description: 'Share the location, dates, hours and duties.',
+  },
+  {
+    icon: ClipboardCheck,
+    title: 'Review Your Quote',
+    description: 'Approve the scope and quote to confirm coverage.',
+  },
+]
+
+const guardSteps: Step[] = [
+  {
+    icon: IdCard,
+    title: 'Create Your Guard Profile',
+    description: 'Add your contact details, experience and availability.',
+  },
+  {
+    icon: Award,
+    title: 'Submit Your Ontario Licence',
+    description: 'Provide your licence details for review.',
+  },
+  {
+    icon: Mail,
+    title: 'Hear From Our Team',
+    description: "We'll contact you about next steps and suitable assignments.",
+  },
+]
+
+const whyChooseUs: Step[] = [
+  {
+    icon: ShieldCheck,
+    title: 'Registered, Licenced And Insured',
+    description:
+      'Guardmaster Securityhaus is a registered, licenced and insured agency. We hold Ontario Licenced Security Agency #30000044',
+  },
+  {
+    icon: IdCard,
+    title: 'Ontario Licenced Guards',
+    description:
+      'For our Guards, we use a documented process covering identity and background checks, licensing, fitness, training, communication skills, site-specific briefing, and performance monitoring.',
+  },
+  {
+    icon: MapPin,
+    title: 'Coverage For Your Site',
+    description:
+      'Tell us about your assignment, property, site, workplace or event. We carefully design and scope your coverage.',
+  },
+  {
+    icon: FileText,
+    title: 'Clear Quotes',
+    description: 'Review the proposed duties, schedule and price before confirming.',
+  },
+  {
+    icon: ClipboardList,
+    title: 'A Report After Every Shift',
+    description:
+      'See what was completed, what happened on site, and what needs follow-up in a clear shift report.',
+  },
+  {
+    icon: CalendarDays,
+    title: 'Flexible Scheduling',
+    description: 'Tell us whether you need coverage for one assignment or on a recurring basis.',
+  },
+]
+
+function ImagePlaceholder({ label = 'Image coming soon' }: { label?: string }) {
+  return (
+    <div
+      role="img"
+      aria-label={label}
+      className="flex min-h-72 items-center justify-center bg-neutral-200 lg:min-h-full"
+    >
+      <span className="text-sm font-medium text-neutral-500">{label}</span>
+    </div>
+  )
+}
+
+function ProcessStepCard({ step, index }: { step: Step; index: number }) {
+  const Icon = step.icon
+  return (
+    <li className="flex gap-5 rounded-2xl border border-[#e6ddcf] bg-white p-6">
+      <div className="flex items-center">
+        <Icon className="h-10 w-10 text-neutral-900" strokeWidth={1.5} aria-hidden="true" />
+      </div>
+      <div className="w-px shrink-0 bg-[#e6ddcf]" aria-hidden="true" />
+      <div>
+        <span
+          className="flex h-7 w-7 items-center justify-center rounded-full bg-[#f1ead9] text-sm font-semibold text-neutral-900"
+          aria-hidden="true"
+        >
+          {index + 1}
+        </span>
+        <h4 className="mt-3 font-semibold text-neutral-900">{step.title}</h4>
+        <p className="mt-1.5 text-sm leading-relaxed text-neutral-600">{step.description}</p>
+      </div>
+    </li>
+  )
+}
+
+function WhyCard({ item }: { item: Step }) {
+  const Icon = item.icon
+  return (
+    <li className="flex gap-5 rounded-2xl border border-[#e6ddcf] bg-white p-6">
+      <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-[#f7f0e3]">
+        <Icon className="h-7 w-7 text-neutral-900" strokeWidth={1.5} aria-hidden="true" />
+      </div>
+      <div className="w-px shrink-0 bg-[#e6ddcf]" aria-hidden="true" />
+      <div>
+        <h3 className="font-bold text-neutral-900">{item.title}</h3>
+        <p className="mt-2 text-sm leading-relaxed text-neutral-700">{item.description}</p>
+      </div>
+    </li>
+  )
+}
 
 function Home() {
   const { data } = usePublicServices()
@@ -81,12 +221,8 @@ function Home() {
                   aria-hidden="true"
                   className="pointer-events-none absolute inset-0 h-full w-full object-cover object-[72%_top] md:object-right-top"
                 />
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#f3f3f3]/95 via-[#f3f3f3]/80 to-[#f3f3f3]/15 md:from-[#f3f3f3]/90 md:via-[#f3f3f3]/45 md:to-transparent"
-                />
                 <div className="relative z-10 mx-auto w-full max-w-7xl px-4 py-16 pb-24 md:py-20 md:pb-24">
-                  <div className="max-w-xl">
+                  <div className="max-w-lg rounded-2xl bg-white/90 p-6 md:max-w-xl md:rounded-none md:bg-transparent md:p-0">
                     <p className="text-xs font-semibold uppercase tracking-wider text-neutral-600">
                       {site.licence}
                     </p>
@@ -113,7 +249,7 @@ function Home() {
                       </Link>
                       <Link
                         to="/services"
-                        className="inline-block rounded-full border border-black bg-white/80 px-6 py-3 font-semibold text-neutral-900 backdrop-blur-xs transition hover:bg-white"
+                        className="inline-block rounded-full border border-black bg-white px-6 py-3 font-semibold text-neutral-900 transition hover:bg-neutral-100"
                       >
                         Browse Services
                       </Link>
@@ -136,12 +272,8 @@ function Home() {
                   aria-hidden="true"
                   className="pointer-events-none absolute inset-0 h-full w-full object-cover object-[72%_top] md:object-[70%_20%]"
                 />
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 bg-gradient-to-r from-white/95 via-white/85 to-white/20 md:from-white/95 md:via-white/75 md:to-transparent"
-                />
                 <div className="relative z-10 mx-auto w-full max-w-7xl px-4 py-16 pb-24 md:py-20 md:pb-24">
-                  <div className="max-w-xl">
+                  <div className="max-w-lg rounded-2xl bg-white/92 p-6 shadow-sm md:p-8">
                     <p className="text-xs font-semibold uppercase tracking-wider text-neutral-600">
                       Security Services
                     </p>
@@ -157,7 +289,7 @@ function Home() {
                       {slideTwoHighlights.map((item) => (
                         <li
                           key={item}
-                          className="inline-flex items-center gap-1.5 rounded-full border border-neutral-300 bg-white/90 px-3.5 py-1.5 backdrop-blur-xs"
+                          className="inline-flex items-center gap-1.5 rounded-full border border-neutral-300 bg-neutral-50 px-3.5 py-1.5"
                         >
                           <CheckCircle2 className="h-4 w-4 shrink-0 text-black" aria-hidden="true" />
                           <span>{item}</span>
@@ -186,12 +318,8 @@ function Home() {
                   aria-hidden="true"
                   className="pointer-events-none absolute inset-0 h-full w-full object-cover object-[70%_top] md:object-[72%_15%]"
                 />
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 bg-gradient-to-r from-white/95 via-white/85 to-white/15 md:from-white/95 md:via-white/75 md:to-transparent"
-                />
                 <div className="relative z-10 mx-auto w-full max-w-7xl px-4 py-16 pb-24 md:py-20 md:pb-24">
-                  <div className="max-w-xl">
+                  <div className="max-w-lg rounded-2xl bg-white/92 p-6 shadow-sm md:p-8">
                     <p className="text-xs font-semibold uppercase tracking-wider text-neutral-600">
                       Quick. Reliable. Professional.
                     </p>
