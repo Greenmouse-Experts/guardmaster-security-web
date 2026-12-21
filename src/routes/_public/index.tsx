@@ -370,7 +370,7 @@ function SlideLayout({
 }) {
   const rows = Math.ceil(bullets.length / 2);
   return (
-    <div className="relative flex min-h-[540px] items-center overflow-hidden bg-neutral-100 md:min-h-[600px]">
+    <div className="relative flex min-h-[540px] items-center overflow-hidden bg-neutral-100 md:min-h-[800px]">
       <img
         src={image}
         alt=""
@@ -478,7 +478,7 @@ function Home() {
             <CarouselItem className="pl-0">
               <SlideLayout
                 image="/images/home/slide_2.png"
-                imageClassName="object-[72%_top] md:object-[70%_20%]"
+                imageClassName="object-[100%_top] md:object-[70%_20%]"
                 heading="Security Coverage Planned Around Your Needs"
                 bullets={slideTwoHighlights}
                 primary={{
