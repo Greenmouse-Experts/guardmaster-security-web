@@ -11,7 +11,7 @@
 | Public website pages | Done | [doc](../features/public-pages.md) | [flow](../flows/visitor-journey.md) | About Us, leadership bio/images & Ontario service locations live; FAQ/policy/blog/contact copy pending |
 | Role dashboards | Done | [doc](../features/dashboards.md) | [flow](../flows/role-sign-in.md) | Placeholder pages |
 | Route scaffold (82 spec routes) | Done (scaffold) | [doc](../features/route-scaffold.md) | [flows](../flows/request-to-booking.md) | All spec routes render; no API data yet |
-| shadcn/ui setup | Pending | — | — | Blocked: ui.shadcn.com unreachable |
+| shadcn/ui + ReUI setup | Done | — | — | base-nova neutral tokens + core components (`src/components/ui`), `@reui` registry wired (free items; premium needs `REUI_LICENSE_KEY`) |
 | Registration forms (client, guard) | Pending | — | [flow](../flows/visitor-journey.md) | MVP |
 | Guard KYC | Pending | — | — | MVP (verification route scaffolded) |
 | Service catalogue admin | Pending | — | — | MVP (service routes scaffolded; seed copy in `site.ts`) |

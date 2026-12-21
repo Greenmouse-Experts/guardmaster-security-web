@@ -3,11 +3,12 @@ import { TanStackRouterDevtoolsPanel } from '@tanstack/react-router-devtools'
 import { TanStackDevtools } from '@tanstack/react-devtools'
 import { QueryClientProvider } from '@tanstack/react-query'
 import { ThemeProvider } from 'next-themes'
-import { Toaster } from 'sonner'
 
 import appCss from '../styles.css?url'
 import type { RouterContext } from '#/router'
 import { AuthSync } from '#/components/auth-sync'
+import { Toaster } from '#/components/ui/sonner'
+import { TooltipProvider } from '#/components/ui/tooltip'
 
 export const Route = createRootRouteWithContext<RouterContext>()({
   head: () => ({
@@ -54,9 +55,11 @@ function RootDocument({ children }: { children: React.ReactNode }) {
       <body>
         <ThemeProvider attribute="class" defaultTheme="light" enableSystem={false}>
           <QueryClientProvider client={queryClient}>
-            <AuthSync />
-            {children}
-            <Toaster richColors />
+            <TooltipProvider>
+              <AuthSync />
+              {children}
+              <Toaster richColors />
+            </TooltipProvider>
           </QueryClientProvider>
         </ThemeProvider>
         <TanStackDevtools
