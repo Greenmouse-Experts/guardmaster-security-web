@@ -370,7 +370,7 @@ function SlideLayout({
 }) {
   const rows = Math.ceil(bullets.length / 2);
   return (
-    <div className="relative flex min-h-[540px] items-center overflow-hidden bg-neutral-100 md:min-h-[800px]">
+    <div className="relative flex min-h-[540px] items-center overflow-hidden bg-neutral-100 md:min-h-[620px]">
       <img
         src={image}
         alt=""
