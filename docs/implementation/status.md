@@ -8,7 +8,7 @@
 | Feature | Status | Doc | Flow | Notes |
 | :--- | :--- | :--- | :--- | :--- |
 | Auth foundation | Done | [doc](../features/auth-foundation.md) | [flow](../flows/role-sign-in.md) | Dev role switcher only |
-| Public website pages | Done | [doc](../features/public-pages.md) | [flow](../flows/visitor-journey.md) | Hero slider, About Us/leadership & Ontario service locations live; FAQ/policy/blog/contact copy pending |
+| Public website pages | Done | [doc](../features/public-pages.md) | [flow](../flows/visitor-journey.md) | 3-slide shadcn hero carousel, About Us/leadership & Ontario service locations live; FAQ/policy/blog/contact copy pending |
 | Role dashboards | Done | [doc](../features/dashboards.md) | [flow](../flows/role-sign-in.md) | Placeholder pages |
 | Route scaffold (82 spec routes) | Done (scaffold) | [doc](../features/route-scaffold.md) | [flows](../flows/request-to-booking.md) | All spec routes render; no API data yet |
 | API integration | Done (foundation + auth/public) | [doc](../features/api-integration.md) | [flows](../flows/role-sign-in.md) | Live-probed envelopes; see [docs/api](../api/README.md) |
