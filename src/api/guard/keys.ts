@@ -1,0 +1,75 @@
+const base = ['guard'] as const
+
+export const guardKeys = {
+  all: base,
+  availability: {
+    all: [...base, 'availability'] as const,
+    lists: () => [...guardKeys.availability.all, 'list'] as const,
+    list: (params?: unknown) => [...guardKeys.availability.lists(), params] as const,
+    details: () => [...guardKeys.availability.all, 'detail'] as const,
+    detail: (id: string) => [...guardKeys.availability.details(), id] as const,
+  },
+  dispatches: {
+    all: [...base, 'dispatches'] as const,
+    lists: () => [...guardKeys.dispatches.all, 'list'] as const,
+    list: (params?: unknown) => [...guardKeys.dispatches.lists(), params] as const,
+    details: () => [...guardKeys.dispatches.all, 'detail'] as const,
+    detail: (id: string) => [...guardKeys.dispatches.details(), id] as const,
+  },
+  earnings: {
+    all: [...base, 'earnings'] as const,
+    lists: () => [...guardKeys.earnings.all, 'list'] as const,
+    list: (params?: unknown) => [...guardKeys.earnings.lists(), params] as const,
+    details: () => [...guardKeys.earnings.all, 'detail'] as const,
+    detail: (id: string) => [...guardKeys.earnings.details(), id] as const,
+  },
+  incidents: {
+    all: [...base, 'incidents'] as const,
+    lists: () => [...guardKeys.incidents.all, 'list'] as const,
+    list: (params?: unknown) => [...guardKeys.incidents.lists(), params] as const,
+    details: () => [...guardKeys.incidents.all, 'detail'] as const,
+    detail: (id: string) => [...guardKeys.incidents.details(), id] as const,
+  },
+  onboarding: {
+    all: [...base, 'onboarding'] as const,
+    lists: () => [...guardKeys.onboarding.all, 'list'] as const,
+    list: (params?: unknown) => [...guardKeys.onboarding.lists(), params] as const,
+    details: () => [...guardKeys.onboarding.all, 'detail'] as const,
+    detail: (id: string) => [...guardKeys.onboarding.details(), id] as const,
+  },
+  payouts: {
+    all: [...base, 'payouts'] as const,
+    lists: () => [...guardKeys.payouts.all, 'list'] as const,
+    list: (params?: unknown) => [...guardKeys.payouts.lists(), params] as const,
+    details: () => [...guardKeys.payouts.all, 'detail'] as const,
+    detail: (id: string) => [...guardKeys.payouts.details(), id] as const,
+  },
+  profile: {
+    all: [...base, 'profile'] as const,
+    lists: () => [...guardKeys.profile.all, 'list'] as const,
+    list: (params?: unknown) => [...guardKeys.profile.lists(), params] as const,
+    details: () => [...guardKeys.profile.all, 'detail'] as const,
+    detail: (id: string) => [...guardKeys.profile.details(), id] as const,
+  },
+  shiftReports: {
+    all: [...base, 'shift-reports'] as const,
+    lists: () => [...guardKeys.shiftReports.all, 'list'] as const,
+    list: (params?: unknown) => [...guardKeys.shiftReports.lists(), params] as const,
+    details: () => [...guardKeys.shiftReports.all, 'detail'] as const,
+    detail: (id: string) => [...guardKeys.shiftReports.details(), id] as const,
+  },
+  shifts: {
+    all: [...base, 'shifts'] as const,
+    lists: () => [...guardKeys.shifts.all, 'list'] as const,
+    list: (params?: unknown) => [...guardKeys.shifts.lists(), params] as const,
+    details: () => [...guardKeys.shifts.all, 'detail'] as const,
+    detail: (id: string) => [...guardKeys.shifts.details(), id] as const,
+  },
+  verification: {
+    all: [...base, 'verification'] as const,
+    lists: () => [...guardKeys.verification.all, 'list'] as const,
+    list: (params?: unknown) => [...guardKeys.verification.lists(), params] as const,
+    details: () => [...guardKeys.verification.all, 'detail'] as const,
+    detail: (id: string) => [...guardKeys.verification.details(), id] as const,
+  },
+}

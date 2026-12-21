@@ -8,5 +8,6 @@
 - [Bugs](bugs/README.md)
 - [App flows](flows/README.md)
 - [Implementation status](implementation/status.md)
+- [API integration](api/README.md)
 
 Product summary: [../product.md](../product.md)

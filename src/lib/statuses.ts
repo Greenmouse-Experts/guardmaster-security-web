@@ -25,6 +25,8 @@ export const guardAccountStatuses: Record<string, StatusMeta> = {
 }
 
 export const requestStatuses: Record<string, StatusMeta> = {
+  // Backend enum probed 2026-12-21 on POST /client/requests.
+  PENDING_ADMIN_REVIEW: { label: 'Pending administrative review', tone: 'warning' },
   pending_review: { label: 'Pending administrative review', tone: 'warning' },
   approved: { label: 'Approved', tone: 'success' },
   rejected: { label: 'Rejected', tone: 'danger' },

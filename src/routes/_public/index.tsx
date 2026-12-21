@@ -1,9 +1,13 @@
 import { Link, createFileRoute } from '@tanstack/react-router'
+import { usePublicServices } from '#/api/public/hooks'
 import { services, site } from '#/lib/site'
 
 export const Route = createFileRoute('/_public/')({ component: Home })
 
 function Home() {
+  const { data } = usePublicServices()
+  const liveNames = (data?.items ?? []).map((s) => s.name).filter(Boolean)
+  const serviceNames = liveNames.length > 0 ? liveNames : services.map((s) => s.name)
   return (
     <>
       <section className="bg-neutral-100">
@@ -11,8 +15,8 @@ function Home() {
           <div>
             <h1 className="text-4xl font-bold leading-tight md:text-5xl">{site.tagline}</h1>
             <ul className="mt-6 grid grid-cols-2 gap-2 text-sm">
-              {services.map((s) => (
-                <li key={s.slug}>○ {s.name}</li>
+              {serviceNames.map((name) => (
+                <li key={name}>○ {name}</li>
               ))}
             </ul>
             <div className="mt-8 flex flex-wrap gap-3">

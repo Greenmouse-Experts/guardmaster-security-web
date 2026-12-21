@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 import { Link, Outlet, useNavigate, type LinkProps } from '@tanstack/react-router'
+import { logout } from '#/api/auth/api'
 import { endSession, useAuthStore } from '#/stores/auth'
 import { site } from '#/lib/site'
 
@@ -44,6 +45,8 @@ export function DashboardShell({ title, nav }: { title: string; nav: NavItem[] }
           <button
             className="underline"
             onClick={() => {
+              // Revoke the server session best-effort, but always clear locally and leave.
+              void logout().catch(() => undefined)
               endSession()
               navigate({ to: '/' })
             }}

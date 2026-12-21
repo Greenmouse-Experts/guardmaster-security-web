@@ -14,8 +14,8 @@
 - **Route:** `/about` — company overview, office signage, mission, six advantages, and COO bio/portrait · **Feature:** [Public pages](../features/public-pages.md) · **Known bugs:** None
 ### Step 3: Browse services, service areas & open detail *(Live)*
 - **Route:** `/services`, `/services#locations`, `/services/:slug` (unknown slug: 404) · **Feature:** [Public pages](../features/public-pages.md) · **Known bugs:** None
-### Step 4: Register as client or guard *(Scaffold Live, submit Planned)*
-- **Route:** `/register/client`, `/register/guard` (field lists per spec §5; submission not connected)
+### Step 4: Register as client or guard *(Live wiring)*
+- **Route:** `/register/client`, `/register/guard` wired to `POST /auth/register/*` (probed token-pair response auto-logs in; guard résumé uploads via presigned R2 flow first). **Feature:** [API integration](../features/api-integration.md)
 ### Step 5: Book a guard / submit request *(Scaffold Live)*
 - **Route:** `/book-guard` explains request → quote → final assignment; submission continues in [Request to booking](request-to-booking.md)
 ### Step 6: FAQs, contact and legal pages *(Scaffold Live)*

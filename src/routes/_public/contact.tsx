@@ -16,7 +16,8 @@ function Contact() {
       </div>
       <PendingNotice>
         Public contact details and licence wording are subject to client confirmation before publication
-        (spec §13.13). The enquiry form is a scaffold and does not send yet.
+        (spec §13.13). There is no contact/enquiry endpoint in the API contract yet, so this form still does not
+        send — use the phone number above.
       </PendingNotice>
       <ScaffoldForm
         fields={[

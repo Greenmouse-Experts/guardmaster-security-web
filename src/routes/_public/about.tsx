@@ -8,6 +8,7 @@ import {
   ShieldCheck,
   SlidersHorizontal,
 } from 'lucide-react'
+import { usePublicSiteInfo } from '#/api/public/hooks'
 import { site } from '#/lib/site'
 
 export const Route = createFileRoute('/_public/about')({ component: About })
@@ -59,6 +60,8 @@ const advantages = [
 ]
 
 function About() {
+  const { data: siteInfo } = usePublicSiteInfo()
+  const coreValues = siteInfo?.coreValues ?? []
   return (
     <div>
       {/* Hero / Introduction */}
@@ -241,6 +244,22 @@ function About() {
           </div>
         </div>
       </section>
+
+      {/* Core values (live from /public/site-info when available) */}
+      {coreValues.length > 0 && (
+        <section className="border-t bg-neutral-50">
+          <div className="mx-auto max-w-7xl px-4 py-14">
+            <h2 className="text-3xl font-bold">Our Core Values</h2>
+            <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              {coreValues.map((value) => (
+                <li key={value} className="rounded-xl border bg-white p-5 font-medium">
+                  {value}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      )}
 
       {/* CTA */}
       <section className="bg-black py-14 text-center text-white">

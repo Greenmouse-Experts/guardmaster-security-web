@@ -15,31 +15,37 @@ export interface AuthUser {
 
 interface AuthState {
   token: string
+  refreshToken: string
   user: AuthUser | null
   isValid: boolean
   ready: boolean
-  setSession: (s: { token: string; user: AuthUser | null; isValid: boolean }) => void
+  setSession: (s: { token: string; refreshToken?: string; user: AuthUser | null; isValid: boolean }) => void
   clearSession: () => void
 }
 
 export const useAuthStore = create<AuthState>()((set) => ({
   token: '',
+  refreshToken: '',
   user: null,
   isValid: false,
   ready: false,
-  setSession: ({ token, user, isValid }) => set({ token, user, isValid, ready: true }),
-  clearSession: () => set({ token: '', user: null, isValid: false, ready: true }),
+  setSession: ({ token, refreshToken, user, isValid }) =>
+    set((s) => ({ token, refreshToken: refreshToken ?? s.refreshToken, user, isValid, ready: true })),
+  clearSession: () => set({ token: '', refreshToken: '', user: null, isValid: false, ready: true }),
 }))
 
 const STORAGE_KEY = 'gm_session'
+const REFRESH_KEY = 'gm_refresh_token'
 
-export function persistSession(token: string, user: AuthUser) {
+export function persistSession(token: string, user: AuthUser, refreshToken?: string) {
   localStorage.setItem(STORAGE_KEY, JSON.stringify({ token, user }))
-  useAuthStore.getState().setSession({ token, user, isValid: true })
+  if (refreshToken) localStorage.setItem(REFRESH_KEY, refreshToken)
+  useAuthStore.getState().setSession({ token, refreshToken, user, isValid: true })
 }
 
 export function endSession() {
   localStorage.removeItem(STORAGE_KEY)
+  localStorage.removeItem(REFRESH_KEY)
   useAuthStore.getState().clearSession()
 }
 
@@ -48,7 +54,8 @@ export function loadStoredSession() {
     const raw = localStorage.getItem(STORAGE_KEY)
     if (!raw) return useAuthStore.getState().clearSession()
     const { token, user } = JSON.parse(raw) as { token: string; user: AuthUser }
-    if (token && user) useAuthStore.getState().setSession({ token, user, isValid: true })
+    const refreshToken = localStorage.getItem(REFRESH_KEY) ?? undefined
+    if (token && user) useAuthStore.getState().setSession({ token, refreshToken, user, isValid: true })
     else useAuthStore.getState().clearSession()
   } catch {
     useAuthStore.getState().clearSession()
