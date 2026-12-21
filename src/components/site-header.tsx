@@ -62,56 +62,61 @@ export function SiteHeader() {
   const [open, setOpen] = useState(false);
   return (
     <header className="sticky top-0 z-40 bg-white/95 backdrop-blur">
-      {/* Row 1: logo, search, account CTAs */}
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 xl:py-4">
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-6 px-4 py-3 lg:items-end lg:py-3.5">
+        {/* Left: logo aligned to bottom on desktop */}
         <Link
           to="/"
           aria-label={`${site.name} — home`}
-          className="flex shrink-0 items-center gap-3"
+          className="flex shrink-0 items-center gap-3 lg:self-end"
         >
           <img
             src="/images/logos/logo-mark.png"
             alt=""
-            className="h-11 w-11 rounded-md object-cover"
+            className="h-11 w-11 rounded-md object-cover lg:h-16 lg:w-16"
           />
-          <span className="font-serif text-base leading-tight font-bold tracking-wide text-black uppercase sm:text-lg">
+          <span className="font-serif text-base leading-tight font-bold tracking-wide text-black uppercase sm:text-lg lg:text-xl">
             Guardmaster
             <span className="block">Securityhaus</span>
           </span>
         </Link>
 
-        {/* Primary navigation inline with logo (xl+) */}
-        <nav
-          className="hidden items-center gap-8 xl:flex"
-          aria-label="Primary"
-        >
-          {publicNav.map((i) => (
-            <Link
-              key={i.to}
-              to={i.to}
-              className="text-sm whitespace-nowrap hover:underline hover:underline-offset-4"
-              activeProps={{
-                className: "font-semibold underline underline-offset-4",
-              }}
-            >
-              {i.label}
+        {/* Right: two stacked rows on desktop */}
+        <div className="hidden flex-col items-end gap-3.5 lg:flex">
+          {/* Row 1: search + account CTAs */}
+          <div className="flex items-center gap-2.5 xl:gap-3">
+            <SearchForm id="site-search" className="w-52 xl:w-60" />
+            <Link to="/register/guard" className={outlinePill}>
+              Register As A Guard
             </Link>
-          ))}
-        </nav>
+            <Link to="/register/client" className={outlinePill}>
+              Register As A Client
+            </Link>
+            <Link to="/login" className={solidPill}>
+              Log In
+            </Link>
+          </div>
 
-        <div className="hidden items-center gap-3 lg:flex">
-          <SearchForm id="site-search" className="w-56 xl:hidden 2xl:block 2xl:w-48" />
-          <Link to="/register/guard" className={outlinePill}>
-            Register As A Guard
-          </Link>
-          <Link to="/register/client" className={outlinePill}>
-            Register As A Client
-          </Link>
-          <Link to="/login" className={solidPill}>
-            Log In
-          </Link>
+          {/* Row 2: primary navigation */}
+          <nav
+            className="flex items-center justify-end gap-6 xl:gap-8"
+            aria-label="Primary"
+          >
+            {publicNav.map((i) => (
+              <Link
+                key={i.to}
+                to={i.to}
+                className="text-sm font-medium whitespace-nowrap hover:underline hover:underline-offset-4"
+                activeProps={{
+                  className: "font-semibold underline underline-offset-4",
+                }}
+              >
+                {i.label}
+              </Link>
+            ))}
+          </nav>
         </div>
 
+        {/* Mobile menu toggle */}
         <button
           className="lg:hidden"
           aria-label="Toggle menu"
@@ -121,25 +126,6 @@ export function SiteHeader() {
           {open ? <X /> : <Menu />}
         </button>
       </div>
-
-      {/* Row 2: primary navigation (below xl) */}
-      <nav
-        className="mx-auto hidden max-w-7xl items-center justify-end gap-8 px-4 pt-2 pb-3 lg:flex xl:hidden"
-        aria-label="Primary"
-      >
-        {publicNav.map((i) => (
-          <Link
-            key={i.to}
-            to={i.to}
-            className="text-sm  whitespace-nowrap hover:underline hover:underline-offset-4"
-            activeProps={{
-              className: "font-semibold underline underline-offset-4",
-            }}
-          >
-            {i.label}
-          </Link>
-        ))}
-      </nav>
 
       {/* Mobile menu */}
       {open && (
