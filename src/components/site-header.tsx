@@ -1,54 +1,117 @@
-import { useState } from 'react'
-import { Link } from '@tanstack/react-router'
+import { useState, type FormEvent } from 'react'
+import { Link, useNavigate } from '@tanstack/react-router'
 import { Menu, X } from 'lucide-react'
-import { publicCtas, publicNav, site } from '#/lib/site'
+import { publicNav, site } from '#/lib/site'
+
+const outlinePill =
+  'rounded-full border border-black px-4 py-2 text-sm font-medium whitespace-nowrap transition-colors hover:bg-neutral-100'
+const solidPill =
+  'rounded-full bg-black px-4 py-2 text-sm font-semibold whitespace-nowrap text-white transition-colors hover:bg-neutral-800'
+
+function SearchForm({ id, onSubmitDone, className = '' }: { id: string; onSubmitDone?: () => void; className?: string }) {
+  const [q, setQ] = useState('')
+  const navigate = useNavigate()
+
+  function onSubmit(e: FormEvent) {
+    e.preventDefault()
+    const search = q.trim()
+    void navigate({ to: '/services', search: search ? { search } : {} } as never)
+    onSubmitDone?.()
+  }
+
+  return (
+    <form
+      onSubmit={onSubmit}
+      role="search"
+      className={`flex overflow-hidden rounded-full border border-neutral-300 bg-white focus-within:border-black ${className}`}
+    >
+      <label htmlFor={id} className="sr-only">Search site</label>
+      <input
+        id={id}
+        name="search"
+        type="search"
+        value={q}
+        onChange={(e) => setQ(e.target.value)}
+        placeholder="Search site"
+        className="w-full min-w-0 flex-1 px-4 py-2 text-sm outline-none placeholder:text-neutral-500"
+      />
+      <button type="submit" className="shrink-0 bg-black px-4 py-2 text-sm font-semibold text-white hover:bg-neutral-800">
+        Search
+      </button>
+    </form>
+  )
+}
 
 export function SiteHeader() {
   const [open, setOpen] = useState(false)
   return (
-    <header className="sticky top-0 z-40 border-b bg-white/95 backdrop-blur">
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3">
-        <Link to="/" aria-label={site.name}>
-          <img src="/images/logos/logo-horizontal.png" alt={site.name} className="h-10 w-auto" />
+    <header className="sticky top-0 z-40 bg-white/95 backdrop-blur">
+      {/* Row 1: logo, search, account CTAs */}
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 pt-3">
+        <Link to="/" aria-label={`${site.name} — home`} className="flex shrink-0 items-center gap-3">
+          <img src="/images/logos/logo-mark.png" alt="" className="h-11 w-11 rounded-md object-cover" />
+          <span className="font-serif text-base leading-tight font-bold tracking-wide text-black uppercase sm:text-lg">
+            Guardmaster
+            <span className="block">Securityhaus</span>
+          </span>
         </Link>
-        <nav className="hidden items-center gap-4 text-sm xl:flex" aria-label="Primary">
-          {publicNav.map((i) => (
-            <Link key={i.to} to={i.to} className="hover:underline" activeProps={{ className: 'font-semibold' }}>
-              {i.label}
-            </Link>
-          ))}
-        </nav>
-        <nav className="hidden items-center gap-2 text-sm lg:flex" aria-label="Account">
-          {publicCtas.map((i) => (
-            <Link
-              key={i.to}
-              to={i.to}
-              className={
-                i.label === 'Book a Guard'
-                  ? 'rounded-full bg-black px-4 py-2 font-semibold text-white hover:bg-neutral-800'
-                  : 'rounded-full border border-black px-3 py-2 hover:bg-neutral-100'
-              }
-            >
-              {i.label}
-            </Link>
-          ))}
-          <a href={`tel:${site.phone.replace(/\s/g, '')}`} className="px-2 font-medium whitespace-nowrap hover:underline">
-            {site.phone}
-          </a>
-        </nav>
-        <button className="lg:hidden" aria-label="Toggle menu" aria-expanded={open} onClick={() => setOpen((o) => !o)}>
+
+        <div className="hidden items-center gap-3 lg:flex">
+          <SearchForm id="site-search" className="w-56 xl:w-64" />
+          <Link to="/register/guard" className={outlinePill}>Register As A Guard</Link>
+          <Link to="/register/client" className={outlinePill}>Register As A Client</Link>
+          <Link to="/login" className={solidPill}>Log In</Link>
+        </div>
+
+        <button
+          className="lg:hidden"
+          aria-label="Toggle menu"
+          aria-expanded={open}
+          onClick={() => setOpen((o) => !o)}
+        >
           {open ? <X /> : <Menu />}
         </button>
       </div>
+
+      {/* Row 2: primary navigation */}
+      <nav className="mx-auto hidden max-w-7xl items-center justify-center gap-8 px-4 pt-2 pb-3 lg:flex xl:gap-10" aria-label="Primary">
+        {publicNav.map((i) => (
+          <Link
+            key={i.to}
+            to={i.to}
+            className="text-sm font-medium whitespace-nowrap hover:underline hover:underline-offset-4"
+            activeProps={{ className: 'font-semibold underline underline-offset-4' }}
+          >
+            {i.label}
+          </Link>
+        ))}
+      </nav>
+
+      {/* Mobile menu */}
       {open && (
-        <nav className="flex flex-col gap-3 border-t px-4 py-4 text-sm lg:hidden" aria-label="Mobile">
-          {[...publicNav, ...publicCtas].map((i) => (
-            <Link key={i.to} to={i.to} onClick={() => setOpen(false)} activeProps={{ className: 'font-semibold' }}>
-              {i.label}
-            </Link>
-          ))}
-          <a href={`tel:${site.phone.replace(/\s/g, '')}`}>{site.phone}</a>
-        </nav>
+        <div className="border-t lg:hidden">
+          <nav className="mx-auto flex max-w-7xl flex-col gap-3 px-4 py-4 text-sm" aria-label="Mobile">
+            <SearchForm id="site-search-mobile" onSubmitDone={() => setOpen(false)} className="w-full" />
+            <div className="flex flex-wrap gap-2 pt-1">
+              <Link to="/register/guard" className={outlinePill} onClick={() => setOpen(false)}>Register As A Guard</Link>
+              <Link to="/register/client" className={outlinePill} onClick={() => setOpen(false)}>Register As A Client</Link>
+              <Link to="/login" className={solidPill} onClick={() => setOpen(false)}>Log In</Link>
+              <Link to="/book-guard" className={outlinePill} onClick={() => setOpen(false)}>Book a Guard</Link>
+            </div>
+            {publicNav.map((i) => (
+              <Link
+                key={i.to}
+                to={i.to}
+                onClick={() => setOpen(false)}
+                className="py-1"
+                activeProps={{ className: 'font-semibold' }}
+              >
+                {i.label}
+              </Link>
+            ))}
+            <a href={`tel:${site.phone.replace(/\s/g, '')}`} className="pt-1 font-medium">{site.phone}</a>
+          </nav>
+        </div>
       )}
     </header>
   )

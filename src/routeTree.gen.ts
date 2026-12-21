@@ -15,15 +15,18 @@ import { Route as ClientRouteRouteImport } from './routes/client/route'
 import { Route as GuardRouteRouteImport } from './routes/guard/route'
 import { Route as PublicIndexRouteImport } from './routes/_public/index'
 import { Route as PublicAboutRouteImport } from './routes/_public/about'
+import { Route as PublicAcademyRouteImport } from './routes/_public/academy'
 import { Route as PublicBookGuardRouteImport } from './routes/_public/book-guard'
 import { Route as PublicBookingTermsRouteImport } from './routes/_public/booking-terms'
 import { Route as PublicCancellationRefundRouteImport } from './routes/_public/cancellation-refund'
 import { Route as PublicContactRouteImport } from './routes/_public/contact'
 import { Route as PublicFaqsRouteImport } from './routes/_public/faqs'
 import { Route as PublicForgotPasswordRouteImport } from './routes/_public/forgot-password'
+import { Route as PublicJobcentreRouteImport } from './routes/_public/jobcentre'
 import { Route as PublicLoginRouteImport } from './routes/_public/login'
 import { Route as PublicPrivacyRouteImport } from './routes/_public/privacy'
 import { Route as PublicResetPasswordRouteImport } from './routes/_public/reset-password'
+import { Route as PublicServiceAreasRouteImport } from './routes/_public/service-areas'
 import { Route as PublicTermsRouteImport } from './routes/_public/terms'
 import { Route as AdminDashRouteRouteImport } from './routes/admin/_dash/route'
 import { Route as AdminLoginRouteImport } from './routes/admin/login'
@@ -124,6 +127,11 @@ const PublicAboutRoute = PublicAboutRouteImport.update({
   path: '/about',
   getParentRoute: () => PublicRouteRoute,
 } as any)
+const PublicAcademyRoute = PublicAcademyRouteImport.update({
+  id: '/academy',
+  path: '/academy',
+  getParentRoute: () => PublicRouteRoute,
+} as any)
 const PublicBookGuardRoute = PublicBookGuardRouteImport.update({
   id: '/book-guard',
   path: '/book-guard',
@@ -155,6 +163,11 @@ const PublicForgotPasswordRoute = PublicForgotPasswordRouteImport.update({
   path: '/forgot-password',
   getParentRoute: () => PublicRouteRoute,
 } as any)
+const PublicJobcentreRoute = PublicJobcentreRouteImport.update({
+  id: '/jobcentre',
+  path: '/jobcentre',
+  getParentRoute: () => PublicRouteRoute,
+} as any)
 const PublicLoginRoute = PublicLoginRouteImport.update({
   id: '/login',
   path: '/login',
@@ -168,6 +181,11 @@ const PublicPrivacyRoute = PublicPrivacyRouteImport.update({
 const PublicResetPasswordRoute = PublicResetPasswordRouteImport.update({
   id: '/reset-password',
   path: '/reset-password',
+  getParentRoute: () => PublicRouteRoute,
+} as any)
+const PublicServiceAreasRoute = PublicServiceAreasRouteImport.update({
+  id: '/service-areas',
+  path: '/service-areas',
   getParentRoute: () => PublicRouteRoute,
 } as any)
 const PublicTermsRoute = PublicTermsRouteImport.update({
@@ -527,15 +545,18 @@ export interface FileRoutesByFullPath {
   '/client': typeof ClientRouteRouteWithChildren
   '/guard': typeof GuardRouteRouteWithChildren
   '/about': typeof PublicAboutRoute
+  '/academy': typeof PublicAcademyRoute
   '/book-guard': typeof PublicBookGuardRoute
   '/booking-terms': typeof PublicBookingTermsRoute
   '/cancellation-refund': typeof PublicCancellationRefundRoute
   '/contact': typeof PublicContactRoute
   '/faqs': typeof PublicFaqsRoute
   '/forgot-password': typeof PublicForgotPasswordRoute
+  '/jobcentre': typeof PublicJobcentreRoute
   '/login': typeof PublicLoginRoute
   '/privacy': typeof PublicPrivacyRoute
   '/reset-password': typeof PublicResetPasswordRoute
+  '/service-areas': typeof PublicServiceAreasRoute
   '/terms': typeof PublicTermsRoute
   '/admin/login': typeof AdminLoginRoute
   '/client/payments': typeof ClientPaymentsRoute
@@ -609,15 +630,18 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/admin': typeof AdminDashIndexRoute
   '/about': typeof PublicAboutRoute
+  '/academy': typeof PublicAcademyRoute
   '/book-guard': typeof PublicBookGuardRoute
   '/booking-terms': typeof PublicBookingTermsRoute
   '/cancellation-refund': typeof PublicCancellationRefundRoute
   '/contact': typeof PublicContactRoute
   '/faqs': typeof PublicFaqsRoute
   '/forgot-password': typeof PublicForgotPasswordRoute
+  '/jobcentre': typeof PublicJobcentreRoute
   '/login': typeof PublicLoginRoute
   '/privacy': typeof PublicPrivacyRoute
   '/reset-password': typeof PublicResetPasswordRoute
+  '/service-areas': typeof PublicServiceAreasRoute
   '/terms': typeof PublicTermsRoute
   '/admin/login': typeof AdminLoginRoute
   '/client/payments': typeof ClientPaymentsRoute
@@ -696,15 +720,18 @@ export interface FileRoutesById {
   '/guard': typeof GuardRouteRouteWithChildren
   '/admin/_dash': typeof AdminDashRouteRouteWithChildren
   '/_public/about': typeof PublicAboutRoute
+  '/_public/academy': typeof PublicAcademyRoute
   '/_public/book-guard': typeof PublicBookGuardRoute
   '/_public/booking-terms': typeof PublicBookingTermsRoute
   '/_public/cancellation-refund': typeof PublicCancellationRefundRoute
   '/_public/contact': typeof PublicContactRoute
   '/_public/faqs': typeof PublicFaqsRoute
   '/_public/forgot-password': typeof PublicForgotPasswordRoute
+  '/_public/jobcentre': typeof PublicJobcentreRoute
   '/_public/login': typeof PublicLoginRoute
   '/_public/privacy': typeof PublicPrivacyRoute
   '/_public/reset-password': typeof PublicResetPasswordRoute
+  '/_public/service-areas': typeof PublicServiceAreasRoute
   '/_public/terms': typeof PublicTermsRoute
   '/admin/login': typeof AdminLoginRoute
   '/client/payments': typeof ClientPaymentsRoute
@@ -784,15 +811,18 @@ export interface FileRouteTypes {
     | '/client'
     | '/guard'
     | '/about'
+    | '/academy'
     | '/book-guard'
     | '/booking-terms'
     | '/cancellation-refund'
     | '/contact'
     | '/faqs'
     | '/forgot-password'
+    | '/jobcentre'
     | '/login'
     | '/privacy'
     | '/reset-password'
+    | '/service-areas'
     | '/terms'
     | '/admin/login'
     | '/client/payments'
@@ -866,15 +896,18 @@ export interface FileRouteTypes {
   to:
     | '/admin'
     | '/about'
+    | '/academy'
     | '/book-guard'
     | '/booking-terms'
     | '/cancellation-refund'
     | '/contact'
     | '/faqs'
     | '/forgot-password'
+    | '/jobcentre'
     | '/login'
     | '/privacy'
     | '/reset-password'
+    | '/service-areas'
     | '/terms'
     | '/admin/login'
     | '/client/payments'
@@ -952,15 +985,18 @@ export interface FileRouteTypes {
     | '/guard'
     | '/admin/_dash'
     | '/_public/about'
+    | '/_public/academy'
     | '/_public/book-guard'
     | '/_public/booking-terms'
     | '/_public/cancellation-refund'
     | '/_public/contact'
     | '/_public/faqs'
     | '/_public/forgot-password'
+    | '/_public/jobcentre'
     | '/_public/login'
     | '/_public/privacy'
     | '/_public/reset-password'
+    | '/_public/service-areas'
     | '/_public/terms'
     | '/admin/login'
     | '/client/payments'
@@ -1084,6 +1120,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PublicAboutRouteImport
       parentRoute: typeof PublicRouteRoute
     }
+    '/_public/academy': {
+      id: '/_public/academy'
+      path: '/academy'
+      fullPath: '/academy'
+      preLoaderRoute: typeof PublicAcademyRouteImport
+      parentRoute: typeof PublicRouteRoute
+    }
     '/_public/book-guard': {
       id: '/_public/book-guard'
       path: '/book-guard'
@@ -1126,6 +1169,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PublicForgotPasswordRouteImport
       parentRoute: typeof PublicRouteRoute
     }
+    '/_public/jobcentre': {
+      id: '/_public/jobcentre'
+      path: '/jobcentre'
+      fullPath: '/jobcentre'
+      preLoaderRoute: typeof PublicJobcentreRouteImport
+      parentRoute: typeof PublicRouteRoute
+    }
     '/_public/login': {
       id: '/_public/login'
       path: '/login'
@@ -1145,6 +1195,13 @@ declare module '@tanstack/react-router' {
       path: '/reset-password'
       fullPath: '/reset-password'
       preLoaderRoute: typeof PublicResetPasswordRouteImport
+      parentRoute: typeof PublicRouteRoute
+    }
+    '/_public/service-areas': {
+      id: '/_public/service-areas'
+      path: '/service-areas'
+      fullPath: '/service-areas'
+      preLoaderRoute: typeof PublicServiceAreasRouteImport
       parentRoute: typeof PublicRouteRoute
     }
     '/_public/terms': {
@@ -1642,15 +1699,18 @@ declare module '@tanstack/react-router' {
 
 interface PublicRouteRouteChildren {
   PublicAboutRoute: typeof PublicAboutRoute
+  PublicAcademyRoute: typeof PublicAcademyRoute
   PublicBookGuardRoute: typeof PublicBookGuardRoute
   PublicBookingTermsRoute: typeof PublicBookingTermsRoute
   PublicCancellationRefundRoute: typeof PublicCancellationRefundRoute
   PublicContactRoute: typeof PublicContactRoute
   PublicFaqsRoute: typeof PublicFaqsRoute
   PublicForgotPasswordRoute: typeof PublicForgotPasswordRoute
+  PublicJobcentreRoute: typeof PublicJobcentreRoute
   PublicLoginRoute: typeof PublicLoginRoute
   PublicPrivacyRoute: typeof PublicPrivacyRoute
   PublicResetPasswordRoute: typeof PublicResetPasswordRoute
+  PublicServiceAreasRoute: typeof PublicServiceAreasRoute
   PublicTermsRoute: typeof PublicTermsRoute
   PublicIndexRoute: typeof PublicIndexRoute
   PublicBlogsSlugRoute: typeof PublicBlogsSlugRoute
@@ -1663,15 +1723,18 @@ interface PublicRouteRouteChildren {
 
 const PublicRouteRouteChildren: PublicRouteRouteChildren = {
   PublicAboutRoute: PublicAboutRoute,
+  PublicAcademyRoute: PublicAcademyRoute,
   PublicBookGuardRoute: PublicBookGuardRoute,
   PublicBookingTermsRoute: PublicBookingTermsRoute,
   PublicCancellationRefundRoute: PublicCancellationRefundRoute,
   PublicContactRoute: PublicContactRoute,
   PublicFaqsRoute: PublicFaqsRoute,
   PublicForgotPasswordRoute: PublicForgotPasswordRoute,
+  PublicJobcentreRoute: PublicJobcentreRoute,
   PublicLoginRoute: PublicLoginRoute,
   PublicPrivacyRoute: PublicPrivacyRoute,
   PublicResetPasswordRoute: PublicResetPasswordRoute,
+  PublicServiceAreasRoute: PublicServiceAreasRoute,
   PublicTermsRoute: PublicTermsRoute,
   PublicIndexRoute: PublicIndexRoute,
   PublicBlogsSlugRoute: PublicBlogsSlugRoute,

@@ -26,9 +26,13 @@ export function SiteFooter() {
           <p className="font-semibold">Company</p>
           <ul className="mt-2 space-y-1 text-white/70">
             <li><Link to="/about" className="hover:underline">About Us</Link></li>
-            <li><Link to="/blogs" className="hover:underline">Blogs</Link></li>
+            <li><Link to="/services" className="hover:underline">Our Services</Link></li>
+            <li><Link to="/service-areas" className="hover:underline">Service Areas</Link></li>
             <li><Link to="/faqs" className="hover:underline">FAQs</Link></li>
-            <li><Link to="/contact" className="hover:underline">Contact</Link></li>
+            <li><Link to="/blogs" className="hover:underline">Blogs</Link></li>
+            <li><Link to="/academy" className="hover:underline">Academy</Link></li>
+            <li><Link to="/jobcentre" className="hover:underline">JobCentre</Link></li>
+            <li><Link to="/contact" className="hover:underline">Contact Us</Link></li>
             <li><Link to="/book-guard" className="hover:underline">Book a Guard</Link></li>
           </ul>
         </nav>

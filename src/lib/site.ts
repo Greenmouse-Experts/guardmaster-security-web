@@ -144,20 +144,21 @@ export const services: Service[] = [
   },
 ]
 
-/** Primary public navigation (frontend-spec §4.1). */
+/** Primary public navigation, second header row (per approved header design). */
 export const publicNav = [
-  { label: 'Home', to: '/' },
   { label: 'About Us', to: '/about' },
-  { label: 'Services', to: '/services' },
-  { label: 'Blogs', to: '/blogs' },
+  { label: 'Our Services', to: '/services' },
+  { label: 'Service Areas', to: '/service-areas' },
   { label: 'FAQs', to: '/faqs' },
-  { label: 'Contact', to: '/contact' },
+  { label: 'Blogs', to: '/blogs' },
+  { label: 'Academy', to: '/academy' },
+  { label: 'JobCentre', to: '/jobcentre' },
+  { label: 'Contact Us', to: '/contact' },
 ] as const
 
-/** Public call-to-action links (frontend-spec §4.1). */
+/** Header account CTAs, first row (Book a Guard remains in footer/page CTAs). */
 export const publicCtas = [
-  { label: 'Register as a Guard', to: '/register/guard' },
-  { label: 'Register as a Client', to: '/register/client' },
-  { label: 'Book a Guard', to: '/book-guard' },
+  { label: 'Register As A Guard', to: '/register/guard' },
+  { label: 'Register As A Client', to: '/register/client' },
   { label: 'Log In', to: '/login' },
 ] as const
