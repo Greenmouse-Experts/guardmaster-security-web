@@ -354,7 +354,6 @@ function SlideLayout({
   heading,
   bullets,
   primary,
-  secondary,
   note,
 }: {
   image: string;
@@ -363,7 +362,6 @@ function SlideLayout({
   heading: React.ReactNode;
   bullets: string[];
   primary: { to: string; label: string };
-  secondary: { to: string; label: string };
   note?: string;
 }) {
   return (
@@ -384,9 +382,9 @@ function SlideLayout({
             {eyebrow}
           </p>
           {heading}
-          <ul className="mt-6 grid grid-cols-1 gap-x-6 gap-y-2 text-sm text-white sm:grid-cols-2">
+          <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm text-white">
             {bullets.map((item) => (
-              <li key={item} className="flex items-center gap-2">
+              <li key={item} className="flex items-center gap-2 whitespace-nowrap">
                 <span
                   className="h-1.5 w-1.5 shrink-0 rounded-full bg-white"
                   aria-hidden="true"
@@ -401,12 +399,6 @@ function SlideLayout({
               className="inline-block rounded-full bg-white px-6 py-3 font-semibold text-black transition hover:bg-neutral-200"
             >
               {primary.label}
-            </Link>
-            <Link
-              to={secondary.to as never}
-              className="inline-block rounded-full border border-white bg-white/10 px-6 py-3 font-semibold text-white backdrop-blur-sm transition hover:bg-white/20"
-            >
-              {secondary.label}
             </Link>
           </div>
           {note && <p className="mt-4 text-sm text-white/85">{note}</p>}
@@ -476,7 +468,6 @@ function Home() {
                   to: "/book-guard",
                   label: "Request A Security Guard Service",
                 }}
-                secondary={{ to: "/services", label: "Browse Services" }}
                 note="Every request is reviewed and quoted by Guardmaster before a guard is assigned — no instant bookings."
               />
             </CarouselItem>
@@ -496,10 +487,6 @@ function Home() {
                 primary={{
                   to: "/services",
                   label: "Explore Our Security Services",
-                }}
-                secondary={{
-                  to: "/book-guard",
-                  label: "Request A Security Guard Service",
                 }}
                 note="From mobile patrols and concierge services to event, corporate and residential security, Guardmaster helps you define the right coverage for your site, schedule and security requirements."
               />
@@ -521,7 +508,6 @@ function Home() {
                   to: "/book-guard",
                   label: "Request a Security Guard Service",
                 }}
-                secondary={{ to: "/services", label: "Browse Services" }}
                 note="Your Safety, Our Priority"
               />
             </CarouselItem>
