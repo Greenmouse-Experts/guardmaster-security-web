@@ -47,12 +47,12 @@ const slideTwoHighlights = [
 ];
 
 const slideThreeFeatures = [
-  "Verified Guards",
-  "Instant Booking",
-  "Flexible Options",
-  "24/7 Support",
-  "Secure Payments",
-  "Trusted Platform",
+  "Flexible Scheduling",
+  "Site-Specific Coverage",
+  "Trained Security Personnel",
+  "24/7 Security Support",
+  "Comprehensive Risk Protection",
+  "Clear & Transparent Quotes",
 ];
 
 const SLIDE_COUNT = 3;
@@ -491,8 +491,8 @@ function Home() {
                 heading="Find & Book Trusted Security Personnel"
                 bullets={slideThreeFeatures}
                 primary={{
-                  to: "/book-guard",
-                  label: "Request a Security Guard Service",
+                  to: "/services",
+                  label: "Explore Our Security Services",
                 }}
               />
             </CarouselItem>
