@@ -1,0 +1,20 @@
+import { createFileRoute } from '@tanstack/react-router'
+import { isSafeRedirect } from '#/lib/redirect'
+import { DevLogin } from '#/components/dev-login'
+
+export const Route = createFileRoute('/_public/login')({
+  validateSearch: (s: Record<string, unknown>): { redirect?: string } =>
+    isSafeRedirect(s.redirect as string | undefined) ? { redirect: s.redirect as string } : {},
+  component: Login,
+})
+
+function Login() {
+  const { redirect } = Route.useSearch()
+  return (
+    <div className="mx-auto max-w-md px-4 py-12">
+      <h1 className="text-3xl font-bold">Log In</h1>
+      <p className="mt-4 text-neutral-600">Email and password form (Planned).</p>
+      <DevLogin redirect={redirect} />
+    </div>
+  )
+}
